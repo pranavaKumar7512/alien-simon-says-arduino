@@ -107,8 +107,8 @@ uint32_t idlePageStartedAt = 0;
 uint32_t buttonMappingDemoStartedAt = 0;
 uint32_t idleDanceStepAt = 0;
 uint32_t idleDanceRng = 0x6D2B79F5UL;
-uint8_t idleDanceGap = 0;   // the one dark pixel that circles the ring
-uint8_t idleDanceColor = 0; // R/G/B/Y, re-picked each lap
+uint8_t idleDanceOff = 0;   // pixels 0..idleDanceOff-1 are dark; all lit at 0, all dark at pixel count
+uint8_t idleDanceColor = 0; // R/G/B/Y, re-picked each cycle
 uint32_t buttonFeedbackStartedAt = 0;
 uint32_t gameOverStartedAt = 0;
 uint32_t audioStartedAt = 0;
@@ -331,15 +331,15 @@ static void serviceIdleDance(uint32_t now) {
   static const uint8_t palette[4][3] = {
     {255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 255, 0} // R, G, B, Y (game colors)
   };
-  // Every pixel is lit except one that circles through pixels 0..23; each lap
-  // picks a new random color.
-  if (++idleDanceGap >= PLAYER_LED_PIXEL_COUNT) {
-    idleDanceGap = 0U;
+  // Start with every pixel lit, then turn them off one by one around the ring
+  // until all are dark; then relight everything in a new random color.
+  if (++idleDanceOff > PLAYER_LED_PIXEL_COUNT) {
+    idleDanceOff = 0U;
     idleDanceColor = (uint8_t)(xorshift32(idleDanceRng) >> 30);
   }
   const uint8_t *c = palette[idleDanceColor];
   for (uint8_t pixel = 0U; pixel < PLAYER_LED_PIXEL_COUNT; ++pixel) {
-    if (pixel == idleDanceGap) writePlayerPixel(pixel, 0, 0, 0);
+    if (pixel < idleDanceOff) writePlayerPixel(pixel, 0, 0, 0);
     else writePlayerPixel(pixel, c[0], c[1], c[2]);
   }
   showPlayerStrips();
