@@ -49,7 +49,7 @@ static const uint16_t ENTROPY_ACQUIRE_TIMEOUT_MS = 1200U;
 static const uint32_t GAME_OVER_MIN_MS = SETTING_GAME_OVER_MIN_MS;
 static const uint32_t SCORE_PAGE_MS = SETTING_SCORE_PAGE_MS;
 static const uint32_t BUTTON_MAPPING_DEMO_DURATION_MS = 2750UL;
-static const uint16_t IDLE_DANCE_STEP_MS = 120U; // all-pixel random R/G/B/Y color dance while waiting for Start
+static const uint16_t IDLE_DANCE_STEP_MS = 70U; // chase speed while waiting for Start
 static const uint32_t MAX_COMPLETED_ROUNDS = UINT32_MAX;
 static const uint32_t EEPROM_MAGIC = 0x53494D4FUL;
 static const uint32_t EEPROM_CHECK_XOR = 0xA55A39C6UL;
@@ -107,6 +107,8 @@ uint32_t idlePageStartedAt = 0;
 uint32_t buttonMappingDemoStartedAt = 0;
 uint32_t idleDanceStepAt = 0;
 uint32_t idleDanceRng = 0x6D2B79F5UL;
+uint8_t idleDanceGap = 0;   // the one dark pixel that circles the ring
+uint8_t idleDanceColor = 0; // R/G/B/Y, re-picked each lap
 uint32_t buttonFeedbackStartedAt = 0;
 uint32_t gameOverStartedAt = 0;
 uint32_t audioStartedAt = 0;
@@ -329,10 +331,16 @@ static void serviceIdleDance(uint32_t now) {
   static const uint8_t palette[4][3] = {
     {255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 255, 0} // R, G, B, Y (game colors)
   };
-  // Every pixel shows the same color each frame; pick a new random one each step.
-  const uint8_t *c = palette[xorshift32(idleDanceRng) >> 30];
+  // Every pixel is lit except one that circles through pixels 0..23; each lap
+  // picks a new random color.
+  if (++idleDanceGap >= PLAYER_LED_PIXEL_COUNT) {
+    idleDanceGap = 0U;
+    idleDanceColor = (uint8_t)(xorshift32(idleDanceRng) >> 30);
+  }
+  const uint8_t *c = palette[idleDanceColor];
   for (uint8_t pixel = 0U; pixel < PLAYER_LED_PIXEL_COUNT; ++pixel) {
-    writePlayerPixel(pixel, c[0], c[1], c[2]);
+    if (pixel == idleDanceGap) writePlayerPixel(pixel, 0, 0, 0);
+    else writePlayerPixel(pixel, c[0], c[1], c[2]);
   }
   showPlayerStrips();
 }
