@@ -15,7 +15,7 @@ static const PlayerLedRgb EXPECTED_MAPPED_COLORS[PLAYER_LED_SYMBOL_COUNT] = {
   {255U, 0U, 0U},   // red
   {0U, 255U, 0U},   // green
   {0U, 0U, 255U},   // blue
-  {255U, 255U, 0U}  // yellow
+  {255U, 140U, 0U}  // yellow
 };
 
 static void reset_pixels(void) {
@@ -71,7 +71,7 @@ int main(void) {
   assert(PLAYER_LED_PIXEL_COUNT == 24U);
   assert(PLAYER_LED_PIXEL_COUNT == PLAYER_LED_SYMBOL_COUNT * PLAYER_LED_PIXELS_PER_SYMBOL);
   assert(PLAYER_LED_BRIGHTNESS == 255U);
-  const uint8_t expected_data_pins[PLAYER_LED_SYMBOL_COUNT] = {2U, 3U, 4U, 12U};
+  const uint8_t expected_data_pins[PLAYER_LED_SYMBOL_COUNT] = {2U, 12U, 4U, 3U};
   for (uint8_t strip = 0U; strip < PLAYER_LED_SYMBOL_COUNT; ++strip) {
     assert(PLAYER_LED_DATA_PINS[strip] == expected_data_pins[strip]);
   }

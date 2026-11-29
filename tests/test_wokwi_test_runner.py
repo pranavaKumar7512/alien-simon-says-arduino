@@ -110,15 +110,15 @@ class WokwiTestRunnerTests(unittest.TestCase):
             "AUDIO_LAST_CUE_TRACK": 4,
             "AUDIO_ROUND_CELEBRATION_TRACK": RUNNER.ROUND_CELEBRATION_TRACK,
             "AUDIO_GAME_OVER_LOSS_TRACK": RUNNER.GAME_OVER_LOSS_TRACK,
-            "AUDIO_MAX_TRACK": RUNNER.GAME_OVER_LOSS_TRACK,
+            "AUDIO_MAX_TRACK": RUNNER.ROUND_CELEBRATION_TRACK,
         }
         for name, expected in expected_tracks.items():
             if name == "AUDIO_MAX_TRACK":
                 self.assertIn(
-                    "#define AUDIO_MAX_TRACK AUDIO_GAME_OVER_LOSS_TRACK",
+                    "#define AUDIO_MAX_TRACK AUDIO_ROUND_CELEBRATION_TRACK",
                     header_text[0],
                 )
-                self.assertEqual(expected, expected_tracks["AUDIO_GAME_OVER_LOSS_TRACK"])
+                self.assertEqual(expected, expected_tracks["AUDIO_ROUND_CELEBRATION_TRACK"])
                 continue
             match = re.search(rf"#define {name} (\d+)U", header_text[0])
             self.assertIsNotNone(match, name)
@@ -410,10 +410,10 @@ class WokwiTestRunnerTests(unittest.TestCase):
             f"SIM_CUE_GAP_DONE:1:{cue_gap}",
             f"SIM_INPUT_READY:{ready}",
             "WRONG_ANSWER",
-            "SIM_AUDIO_START:7",
             f"SIM_GAME_OVER_START:{game_over_start}",
             f"SIM_SERVO_EXTEND:{servo_extend}",
-            "SIM_GAMEOVER_EVENT_DRAINED:7",
+            "SIM_AUDIO_START:6",
+            "SIM_GAMEOVER_EVENT_DRAINED:6",
             f"SIM_SERVO_RETRACT:{servo_retract}",
             f"SIM_SERVO_RETRACT_DONE:{retract_done}",
             f"SIM_GAME_OVER_STOP:{game_over_stop}",
@@ -664,9 +664,9 @@ class WokwiTestRunnerTests(unittest.TestCase):
         lines.extend((
             "SIM_INPUT_READY:9300",
             "WRONG_ANSWER",
-            "SIM_AUDIO_START:7",
             f"SIM_GAME_OVER_START:{game_over_start}",
             f"SIM_SERVO_EXTEND:{servo_extend}",
+            "SIM_AUDIO_START:6",
             "SIM_GAME_RESET_QUEUED",
             f"SIM_SERVO_RETRACT:{servo_retract}",
             f"SIM_SERVO_RETRACT_DONE:{retract_done}",
@@ -767,9 +767,9 @@ class WokwiTestRunnerTests(unittest.TestCase):
         retract_done = servo_retract + RUNNER.SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS
         lines.extend((
             "WRONG_ANSWER",
-            "SIM_AUDIO_START:7",
             f"SIM_GAME_OVER_START:{game_over_start}",
             f"SIM_SERVO_EXTEND:{servo_extend}",
+            "SIM_AUDIO_START:6",
             f"SIM_SERVO_RETRACT:{servo_retract}",
             f"SIM_SERVO_RETRACT_DONE:{retract_done}",
             f"SIM_GAME_OVER_STOP:{max(game_over_start + RUNNER.GAME_OVER_MIN_MS, retract_done + 1)}",
@@ -811,9 +811,9 @@ class WokwiTestRunnerTests(unittest.TestCase):
             f"SIM_CUE_GAP_DONE:{first.first}:2280",
             "SIM_INPUT_READY:2300",
             "WRONG_ANSWER",
-            f"SIM_AUDIO_START:{game_over_track}",
             f"SIM_GAME_OVER_START:{game_over_start}",
             f"SIM_SERVO_EXTEND:{servo_extend}",
+            f"SIM_AUDIO_START:{game_over_track}",
             f"SIM_GAMEOVER_EVENT_DRAINED:{game_over_track}",
             f"SIM_SERVO_RETRACT:{servo_retract}",
             f"SIM_SERVO_RETRACT_DONE:{retract_done}",
@@ -830,7 +830,7 @@ class WokwiTestRunnerTests(unittest.TestCase):
         ]
         serial = "\n".join(lines)
         RUNNER.validate_transcript("gameover-stale-event", plans, 2300, serial)
-        wrong_loss_track = serial.replace("SIM_AUDIO_START:7", "SIM_AUDIO_START:5", 1)
+        wrong_loss_track = serial.replace("SIM_AUDIO_START:6", "SIM_AUDIO_START:4", 1)
         with self.assertRaisesRegex(RuntimeError, "dedicated track"):
             RUNNER.validate_transcript("gameover-stale-event", plans, 2300, wrong_loss_track)
 

@@ -15,8 +15,8 @@ from collections import defaultdict, deque
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STRIPS = {
     "neopixel-red": ("uno:2", "bb1:bp.14", "bb1:tn.14"),
-    "neopixel-green": ("uno:3", "bb1:bp.10", "bb1:tn.10"),
-    "neopixel-blue": ("uno:4", "bb1:bp.11", "bb1:tn.11"),
+    "neopixel-green": ("uno:3", "bb1:bp.15", "bb1:tn.15"),
+    "neopixel-blue": ("uno:13", "bb1:bp.13", "bb1:tn.13"),
     "neopixel-yellow": ("uno:12", "bb1:bp.16", "bb1:tn.16"),
 }
 BUTTONS = {
@@ -110,9 +110,9 @@ class DiagramBreadboardNetsTest(unittest.TestCase):
     def test_build_derived_diagram_inventory_and_placements(self):
         self.assertEqual(len(self.parts), 20)
         self.assertEqual(len(self.connections), 73)
-        self.assertEqual(sum(bool(wire[2]) for wire in self.connections), 53)
+        self.assertEqual(sum(bool(wire[2]) for wire in self.connections), 52)
         placements = [wire for wire in self.connections if wire[3] == ["$bb"]]
-        self.assertEqual(len(placements), 20)
+        self.assertEqual(len(placements), 21)
         normalized = {tuple(wire[:3]) + (tuple(wire[3]),) for wire in self.connections}
         self.assertEqual(len(normalized), 73)
         self.assertEqual(self.parts["bb1"]["type"], "wokwi-breadboard-half")
@@ -146,16 +146,16 @@ class DiagramBreadboardNetsTest(unittest.TestCase):
         expected_colors = {
             ("uno:2", "neopixel-red:DIN"): "#FFFF00",
             ("uno:3", "neopixel-green:DIN"): "#FFFF00",
-            ("uno:4", "neopixel-blue:DIN"): "#FFFF00",
+            ("uno:13", "neopixel-blue:DIN"): "#FFFF00",
             ("uno:12", "neopixel-yellow:DIN"): "#FFFF00",
             ("neopixel-red:VDD", "bb1:bp.14"): "#FF0000",
-            ("neopixel-red:VSS", "bb1:tn.14"): "#00FF00",
-            ("neopixel-green:VDD", "bb1:bp.10"): "#FFA500",
-            ("neopixel-green:VSS", "bb1:tn.10"): "#FFFFFF",
-            ("neopixel-blue:VDD", "bb1:bp.11"): "#FFA500",
-            ("neopixel-blue:VSS", "bb1:tn.11"): "#A52A2A",
+            ("neopixel-red:VSS", "bb1:tn.14"): "#FFFFFF",
+            ("neopixel-green:VDD", "bb1:bp.15"): "#FFA500",
+            ("neopixel-green:VSS", "bb1:tn.15"): "#808080",
+            ("neopixel-blue:VDD", "bb1:bp.13"): "#FFA500",
+            ("neopixel-blue:VSS", "bb1:tn.13"): "#A52A2A",
             ("neopixel-yellow:VDD", "bb1:bp.16"): "#FF0000",
-            ("neopixel-yellow:VSS", "bb1:tn.16"): "#006400",
+            ("neopixel-yellow:VSS", "bb1:tn.16"): "#800080",
         }
         for (left, right), color in expected_colors.items():
             with self.subTest(left=left, right=right):

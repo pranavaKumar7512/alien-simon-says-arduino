@@ -26,7 +26,7 @@ STRIP_TOPS_LEFTS = {
 }
 EXPECTED_PART_COUNT = 20
 EXPECTED_CONNECTION_COUNT = 73
-EXPECTED_COLORED_CONNECTION_COUNT = 53
+EXPECTED_COLORED_CONNECTION_COUNT = 52
 BUTTON_BODY = (20.7212, 22.3145, 0.78274, -0.82034)
 RESISTOR_BODY = (9.02873, 47.10189, 19.02441, -19.06064)
 BUTTON_ROWS = {
@@ -243,7 +243,7 @@ class DiagramLedButtonLayoutTest(unittest.TestCase):
             sum(bool(wire[2]) for wire in self.diagram["connections"]),
             EXPECTED_COLORED_CONNECTION_COUNT,
         )
-        self.assertEqual(len(placements), 20)
+        self.assertEqual(len(placements), 21)
         self.assertTrue(all(isinstance(wire[3], list) for wire in placements))
         self.assertFalse(any(wire[3] == "$bb" for wire in self.diagram["connections"]))
 
@@ -257,15 +257,15 @@ class DiagramLedButtonLayoutTest(unittest.TestCase):
             {
                 ("uno:2", "neopixel-red:DIN", "#FFFF00"),
                 ("uno:3", "neopixel-green:DIN", "#FFFF00"),
-                ("uno:4", "neopixel-blue:DIN", "#FFFF00"),
+                ("uno:13", "neopixel-blue:DIN", "#FFFF00"),
                 ("uno:12", "neopixel-yellow:DIN", "#FFFF00"),
-                ("neopixel-red:VSS", "bb1:tn.14", "#00FF00"),
+                ("neopixel-red:VSS", "bb1:tn.14", "#FFFFFF"),
                 ("neopixel-red:VDD", "bb1:bp.14", "#FF0000"),
-                ("neopixel-green:VSS", "bb1:tn.10", "#FFFFFF"),
-                ("neopixel-green:VDD", "bb1:bp.10", "#FFA500"),
-                ("neopixel-blue:VSS", "bb1:tn.11", "#A52A2A"),
-                ("neopixel-blue:VDD", "bb1:bp.11", "#FFA500"),
-                ("neopixel-yellow:VSS", "bb1:tn.16", "#006400"),
+                ("neopixel-green:VSS", "bb1:tn.15", "#808080"),
+                ("neopixel-green:VDD", "bb1:bp.15", "#FFA500"),
+                ("neopixel-blue:VSS", "bb1:tn.13", "#A52A2A"),
+                ("neopixel-blue:VDD", "bb1:bp.13", "#FFA500"),
+                ("neopixel-yellow:VSS", "bb1:tn.16", "#800080"),
                 ("neopixel-yellow:VDD", "bb1:bp.16", "#FF0000"),
             },
         )

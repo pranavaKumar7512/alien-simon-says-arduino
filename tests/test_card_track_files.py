@@ -11,9 +11,9 @@ EXPECTED_NAMES = {
     2: "0002-button2.mp3",
     3: "0003-button3.mp3",
     4: "0004-button4.mp3",
-    5: "0005-spare.mp3",
-    6: "0006-celebration.mp3",
-    7: "0007-losing.mp3",
+    5: "0005-start-countdown.mp3",
+    6: "0006-play-again.mp3",
+    7: "0007-order-change.mp3",
 }
 
 
@@ -38,17 +38,18 @@ class CardTrackFilesTest(unittest.TestCase):
 
     def test_every_track_the_firmware_plays_has_a_file(self):
         used = list(range(define("AUDIO_FIRST_CUE_TRACK"), define("AUDIO_LAST_CUE_TRACK") + 1))
-        used += [define("AUDIO_ROUND_CELEBRATION_TRACK"), define("AUDIO_GAME_OVER_LOSS_TRACK")]
+        used += [define("AUDIO_START_COUNTDOWN_TRACK"), define("AUDIO_ROUND_CELEBRATION_TRACK"), define("AUDIO_GAME_OVER_LOSS_TRACK")]
         for number in used:
             with self.subTest(track=number):
                 self.assertIn(number, EXPECTED_NAMES)
                 self.assertTrue((CARD / EXPECTED_NAMES[number]).is_file())
 
     def test_track_roles_match_the_names(self):
-        self.assertEqual(define("AUDIO_ROUND_CELEBRATION_TRACK"), 6)
-        self.assertEqual(define("AUDIO_GAME_OVER_LOSS_TRACK"), 7)
-        self.assertIn("celebration", EXPECTED_NAMES[6])
-        self.assertIn("losing", EXPECTED_NAMES[7])
+        self.assertEqual(define("AUDIO_ROUND_CELEBRATION_TRACK"), 7)
+        self.assertEqual(define("AUDIO_GAME_OVER_LOSS_TRACK"), 6)
+        self.assertEqual(define("AUDIO_START_COUNTDOWN_TRACK"), 5)
+        self.assertIn("play-again", EXPECTED_NAMES[6])
+        self.assertIn("start-countdown", EXPECTED_NAMES[5])
 
 
 if __name__ == "__main__":

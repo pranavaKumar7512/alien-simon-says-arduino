@@ -12,7 +12,8 @@
 #endif
 
 // Each color group is one independent six-pixel strip, in red/green/blue/yellow order.
-static const uint8_t PLAYER_LED_DATA_PINS[PLAYER_LED_SYMBOL_COUNT] = {2U, 3U, 4U, 12U};
+// Bench wiring: red D2, green D12, blue D4, yellow D3.
+static const uint8_t PLAYER_LED_DATA_PINS[PLAYER_LED_SYMBOL_COUNT] = {2U, 12U, 4U, 3U};
 
 static inline uint8_t playerLedStripForPixel(uint8_t pixel) {
   return pixel < PLAYER_LED_PIXEL_COUNT
@@ -37,7 +38,7 @@ static const PlayerLedRgb PLAYER_LED_COLORS[PLAYER_LED_SYMBOL_COUNT] = {
   {255U, 0U, 0U},   // red, pixels 0-5
   {0U, 255U, 0U},   // green, pixels 6-11
   {0U, 0U, 255U},   // blue, pixels 12-17
-  {255U, 255U, 0U}  // yellow, pixels 18-23
+  {255U, 140U, 0U}  // yellow, pixels 18-23
 };
 
 typedef void (*PlayerLedWritePixel)(uint8_t pixel, uint8_t red,

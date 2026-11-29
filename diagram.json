@@ -186,7 +186,7 @@
       "top": 500,
       "left": 650,
       "attrs": {
-        "color": "yellow"
+        "color": "green"
       }
     }
   ],
@@ -360,187 +360,187 @@
     [
       "uno:7",
       "bb1:12t.a",
-      "#00FFFF",
+      "#FFA500",
       []
     ],
     [
       "uno:8",
       "bb1:18t.a",
-      "#FF00FF",
+      "#808080",
       []
     ],
     [
       "uno:9",
       "bb1:7t.a",
-      "#4682B4",
+      "#FFFF00",
       []
     ],
     [
       "uno:A0",
       "bb1:24t.a",
-      "#4B0082",
+      "#FFFF00",
       []
     ],
     [
       "uno:A1",
       "bb1:30t.a",
-      "#7FFF00",
+      "#FFFF00",
       []
     ],
     [
       "bb1:4b.j",
       "bb1:10b.j",
-      "#FF007F",
+      "#FF0000",
       []
     ],
     [
       "bb1:10b.i",
       "bb1:16b.i",
-      "#DA70D6",
+      "#FFFFFF",
       []
     ],
     [
       "bb1:16b.j",
       "bb1:22b.j",
-      "#6B8E23",
+      "#FFA500",
       []
     ],
     [
       "bb1:22b.i",
       "bb1:28b.i",
-      "#8F00FF",
+      "#FFFF00",
       []
     ],
     [
       "bb1:28b.j",
       "bb1:bn.25",
-      "#00A86B",
+      "#00FF00",
       []
     ],
     [
       "uno:GND.1",
       "bb1:bn.1",
-      "#007FFF",
+      "#000000",
       []
     ],
     [
       "uno:11",
       "bb1:1t.a",
-      "#8E4585",
+      "#800080",
       []
     ],
     [
       "bb1:1b.g",
       "dfplayer-mock:RX",
-      "#00FA9A",
+      "#00FF00",
       []
     ],
     [
       "dfplayer-mock:TX",
       "bb1:5t.a",
-      "#0047AB",
+      "#000000",
       []
     ],
     [
       "bb1:5t.b",
       "uno:10",
-      "#FF7F50",
+      "#0000FF",
       []
     ],
     [
       "dfplayer-mock:GND",
       "bb1:bn.24",
-      "#50C878",
+      "#000000",
       []
     ],
     [
       "uno:5V",
       "bb1:tp.1",
-      "#40E0D0",
+      "#FF0000",
       []
     ],
     [
       "bb1:tp.5",
       "dfplayer-mock:VCC",
-      "#32CD32",
+      "#FF0000",
       []
     ],
     [
       "dfplayer-mock:SPK1",
       "visual-speaker:SPK1",
-      "#355E3B",
+      "#808080",
       []
     ],
     [
       "dfplayer-mock:SPK2",
       "visual-speaker:SPK2",
-      "#9ACD32",
+      "#808080",
       []
     ],
     [
       "uno:A4",
       "lcd:SDA",
-      "#000080",
+      "#FFFFFF",
       []
     ],
     [
       "uno:A5",
       "lcd:SCL",
-      "#CC5500",
+      "#00FF00",
       []
     ],
     [
       "bb1:bn.22",
       "lcd:GND",
-      "#9370DB",
+      "#000000",
       []
     ],
     [
       "bb1:tp.22",
       "lcd:VCC",
-      "#800000",
+      "#FFA500",
       []
     ],
     [
       "bb1:7t.b",
       "servo-visual-only:PWM",
-      "#BFFF00",
+      "#FFFF00",
       []
     ],
     [
       "uno:GND.2",
       "bb1:tn.1",
-      "#00BFFF",
+      "#000000",
       []
     ],
     [
       "servo-visual-only:GND",
       "bb1:tn.2",
-      "#3F00FF",
+      "#000000",
       []
     ],
     [
       "barrel-jack-breakout:GND",
       "bb1:tn.3",
-      "#20B2AA",
+      "#C4A484",
       []
     ],
     [
       "servo-visual-only:V+",
       "bb1:bp.2",
-      "#DC143C",
+      "#FFA500",
       []
     ],
     [
       "barrel-jack-breakout:5V",
       "bb1:bp.3",
-      "#C71585",
+      "#FF0000",
       []
     ],
     [
       "barrel-jack-breakout:5V",
       "bb1:tp.2",
-      "#CD7F32",
+      "#FF0000",
       []
     ],
     [
@@ -556,7 +556,7 @@
       []
     ],
     [
-      "uno:4",
+      "uno:13",
       "neopixel-blue:DIN",
       "#FFFF00",
       []
@@ -570,25 +570,25 @@
     [
       "neopixel-red:VSS",
       "bb1:tn.14",
-      "#00FF00",
-      []
-    ],
-    [
-      "neopixel-green:VSS",
-      "bb1:tn.10",
       "#FFFFFF",
       []
     ],
     [
+      "neopixel-green:VSS",
+      "bb1:tn.15",
+      "#808080",
+      []
+    ],
+    [
       "neopixel-blue:VSS",
-      "bb1:tn.11",
+      "bb1:tn.13",
       "#A52A2A",
       []
     ],
     [
       "neopixel-yellow:VSS",
       "bb1:tn.16",
-      "#006400",
+      "#800080",
       []
     ],
     [
@@ -599,13 +599,13 @@
     ],
     [
       "neopixel-green:VDD",
-      "bb1:bp.10",
+      "bb1:bp.15",
       "#FFA500",
       []
     ],
     [
       "neopixel-blue:VDD",
-      "bb1:bp.11",
+      "bb1:bp.13",
       "#FFA500",
       []
     ],
@@ -618,56 +618,58 @@
     [
       "motor-driver-mdd3a:GND",
       "bb1:bn.5",
-      "#708090",
+      "#000000",
       []
     ],
     [
       "uno:5",
       "motor-driver-mdd3a:M1A",
-      "#228B22",
+      "#808080",
       []
     ],
     [
       "uno:A2",
       "motor-driver-mdd3a:M1B",
-      "#FF7518",
+      "#00008B",
       []
     ],
     [
       "motor-driver-mdd3a:VB_MINUS",
       "bb1:tn.7",
-      "#2E8B57",
+      "#000000",
       []
     ],
     [
       "motor-driver-mdd3a:VB_PLUS",
       "bb1:bp.4",
-      "#FF4500",
+      "#FFA500",
       []
     ],
     [
       "motor-driver-mdd3a:M1_OUT_A",
       "motor-fit0458:MOTOR_PLUS",
-      "#800080",
+      "#FF0000",
       []
     ],
     [
       "motor-driver-mdd3a:M1_OUT_B",
       "motor-fit0458:MOTOR_MINUS",
-      "#4169E1",
+      "#000000",
       []
     ],
     [
       "uno:A3",
       "led-start:A",
-      "#00CED1",
+      "#00FF00",
       []
     ],
     [
       "led-start:C",
-      "bb1:bn.26",
-      "#000000",
-      []
+      "bb1:28b.h",
+      "",
+      [
+        "$bb"
+      ]
     ]
   ],
   "dependencies": {}

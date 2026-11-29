@@ -7,10 +7,10 @@
 int main(void) {
   assert(AUDIO_FIRST_CUE_TRACK == 1U);
   assert(AUDIO_LAST_CUE_TRACK == 4U);
-  assert(AUDIO_ROUND_CELEBRATION_TRACK == 6U);
-  assert(AUDIO_GAME_OVER_LOSS_TRACK == 7U);
+  assert(AUDIO_ROUND_CELEBRATION_TRACK == 7U);
+  assert(AUDIO_GAME_OVER_LOSS_TRACK == 6U);
   assert(AUDIO_MAX_TRACK == 7U);
-  assert(AUDIO_MAX_TRACK == AUDIO_GAME_OVER_LOSS_TRACK);
+  assert(AUDIO_MAX_TRACK == AUDIO_ROUND_CELEBRATION_TRACK);
 
   for (uint8_t cueTrack = AUDIO_FIRST_CUE_TRACK; cueTrack <= AUDIO_LAST_CUE_TRACK; ++cueTrack) {
     assert(gameOverAudioTrack(false, cueTrack) == cueTrack);

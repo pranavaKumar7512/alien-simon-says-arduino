@@ -3,7 +3,7 @@
 NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules, graphify second-brain) and `README.md` (authoritative wiring, power gates, full command list) before substantial work. Not a git repo.
 
 ## Hardware / firmware summary
-- Four 6-pixel WS2812B strips on D2/D3/D4/D12 (Adafruit NeoPixel 1.15.5).
+- Four 6-pixel WS2812B strips in firmware on red D2, green D12, blue D4, yellow D3 (yellow colour {255,140,0}; diagram.json not yet updated to match) (Adafruit NeoPixel 1.15.5).
 - DFPlayer (MP3-TF-16P) via SoftwareSerial D10(RX)/D11(TX); Timer1 servo PWM on D9. **Timer1 is reserved for the servo: never `analogWrite` D9/D10.**
 - Grove JHD1804 LCD over I2C. Wokwi custom chips in `chips/`.
 - Core arduino:avr@1.8.8, DFRobotDFPlayerMini@1.0.6, SIMON@0.1.5, Entropy (pinned git commit).
@@ -29,7 +29,8 @@ NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules
 
 ## Conventions
 - After changing supported code, refresh the graph per `../AGENTS.md` (`GRAPHIFY_OUT=../second-brain/graphify-out graphify update .`). Never create another `graphify-out`.
-- Diagram wire colors: every non-strip colored wire has a unique color (no two share one, none equals a strip color); pick any distinct hex when adding a wire. **Strip wires (DIN/VDD/VSS) keep the user's reported physical jumper colors** (tests + README pin them).
+- Diagram wire colors (user-chosen standard scheme, 2026-11-23): +5V red #FF0000, GND black #000000, button inputs blue, servo PWM orange, I2C SDA green/SCL yellow, DFPlayer serial purple, speaker grey, motor inputs dark orange, Start LED cyan; wires of the same role share a color. **Strip wires (DIN/VDD/VSS) keep the user's reported physical jumper colors** (tests + README pin them).
+- Diagram wire colours now follow the user's physical bench jumpers (synced 2026-11-25), not the 2026-11-23 standard scheme above; blue strip data moved D4 -> D13, green/blue strip rail holes moved to tn/bp 15 and 13.
 - Diagram endpoints are pinned by tests (`test_diagram_breadboard_nets.py`, `test_diagram_led_button_layout.py`); recolor only, don't rewire.
 - Changing the diagram's wire count means updating README (line ~33 counts).
 
@@ -40,3 +41,6 @@ NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules
 
 ## Lab notes — what not to do
 - Don't "standardize" NeoPixel strip wire colors in diagram.json (and ../alien-simon-says-build/diagram.json): tests and README pin them to the user's reported physical jumper colors. Recolor other signals only; check tests/README for pinned colors first.
+- Haiku herdr agents are blocked from Read/Grep/Edit by the user's `dontAsk` mode (the allow list has no Read/Grep/Edit), so they return "permission denied" and verify nothing. Always launch them with a per-launch allow list: `herdr agent start <name> --kind claude --pane <id> -- --model haiku --allowedTools Read Grep Glob "Bash(grep:*)" "Bash(cmp:*)"`; add `Edit` (and `"Bash(sed:*)"`) only for edit jobs. Test with one Read before fanning out, and don't touch the user's global settings.json to do this. Split panes are narrow and wrap agent output: read it with `herdr agent read <name> --source recent-unwrapped --lines 120 | tr '\n' ' '`.
+- Start button is a 3-wire ring-lit button (2 switch wires + 1 light wire; the light shares the common switch wire). The `led-start:C` entry is a `$bb` breadboard lead, not a wire; no resistor. Don't re-add a cathode wire or resistor.
+- Changing a track number or AUDIO_MAX_TRACK: pytest does not run the C host tests. Also compile and run tests/test_dfplayer_mock.c (add -Wno-attributes) and tests/test_game_over_audio_config.c, which pin the numbers.

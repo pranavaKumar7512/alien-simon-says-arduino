@@ -24,8 +24,8 @@ int main(void) {
   assert(motorDriveDuty(MOTOR_START_LEAD_MS + MOTOR_RAMP_MS) == MOTOR_DUTY_MAX);
   assert(motorDriveDuty(MOTOR_START_LEAD_MS + MOTOR_RAMP_MS / 2UL) > 0U);
 
-  // The cap is shorter than the loss reaction's 7 s audio failsafe.
-  assert(MOTOR_MAX_RUN_MS < 7000UL);
+  // The cap covers open (2.5 s) + 7 s audio failsafe + return (2.5 s), and stays bounded.
+  assert(MOTOR_MAX_RUN_MS >= 12000UL && MOTOR_MAX_RUN_MS <= 15000UL);
   puts("Motor drive config tests passed");
   return 0;
 }

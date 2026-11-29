@@ -8,7 +8,8 @@
 
 typedef enum {
   MOTOR_LOSS_IDLE = 0,
-  MOTOR_LOSS_PLAYING,
+  MOTOR_LOSS_OPENING,   // servo opening, motor already spinning; no sound yet
+  MOTOR_LOSS_PLAYING,   // servo open; loss sound playing, motor spinning
   MOTOR_LOSS_RETURNING,
   MOTOR_LOSS_READY
 } MotorLossPhase;
@@ -27,10 +28,11 @@ typedef struct {
   bool extendServo;
   bool retractServo;
   bool startGame;
+  bool startAudio;
 } MotorLossActions;
 
 static inline MotorLossActions motorLossNoActions(void) {
-  MotorLossActions actions = {false, false, false, false, false, false};
+  MotorLossActions actions = {false, false, false, false, false, false, false};
   return actions;
 }
 
@@ -59,9 +61,9 @@ static inline MotorLossActions motorLossBegin(MotorLossReaction *reaction,
     return actions;
   }
 
-  reaction->phase = MOTOR_LOSS_PLAYING;
+  reaction->phase = MOTOR_LOSS_OPENING;
   reaction->startedAt = now;
-  actions.driveMotor = true;
+  actions.driveMotor = true; // spins while the servo moves
   actions.extendServo = true;
   return actions;
 }
@@ -79,8 +81,7 @@ static inline MotorLossActions motorLossComplete(MotorLossReaction *reaction,
   if (accepted != 0) *accepted = true;
   reaction->phase = MOTOR_LOSS_RETURNING;
   reaction->retractedAt = now;
-  actions.stopMotor = true;
-  actions.retractServo = true;
+  actions.retractServo = true; // the motor stops once the servo is back
   return actions;
 }
 
@@ -98,18 +99,32 @@ static inline MotorLossActions motorLossFail(MotorLossReaction *reaction,
 
 static inline MotorLossActions motorLossService(MotorLossReaction *reaction,
                                                  uint32_t now,
+                                                 uint32_t openMs,
                                                  uint32_t returnAllowanceMs) {
   MotorLossActions actions = motorLossNoActions();
   if (reaction == 0) return actions;
 
+  if (reaction->phase == MOTOR_LOSS_OPENING &&
+      (uint32_t)(now - reaction->startedAt) >= openMs) {
+    // The servo is open. The failsafe is timed from here.
+    reaction->phase = MOTOR_LOSS_PLAYING;
+    reaction->startedAt = now;
+    actions.startAudio = true;
+    return actions;
+  }
+
   if (reaction->phase == MOTOR_LOSS_PLAYING &&
       (uint32_t)(now - reaction->startedAt) >= MOTOR_LOSS_FAILSAFE_MS) {
-    return motorLossFail(reaction, now);
+    // No finish message: end like a finished track, motor on until the servo is back.
+    actions = motorLossFail(reaction, now);
+    actions.stopMotor = false;
+    return actions;
   }
 
   if (reaction->phase == MOTOR_LOSS_RETURNING &&
       (uint32_t)(now - reaction->retractedAt) >= returnAllowanceMs) {
     reaction->phase = MOTOR_LOSS_READY;
+    actions.stopMotor = true; // servo is back at rest
     if (reaction->restartQueued) {
       reaction->restartQueued = false;
       actions.startGame = true;
@@ -123,7 +138,8 @@ static inline MotorLossActions motorLossQueueRestart(MotorLossReaction *reaction
   MotorLossActions actions = motorLossNoActions();
   if (reaction == 0) return actions;
   reaction->restartQueued = true;
-  if (reaction->phase == MOTOR_LOSS_PLAYING) {
+  if (reaction->phase == MOTOR_LOSS_OPENING ||
+      reaction->phase == MOTOR_LOSS_PLAYING) {
     reaction->phase = MOTOR_LOSS_RETURNING;
     reaction->retractedAt = now;
     actions.stopAudio = true;

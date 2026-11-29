@@ -22,8 +22,8 @@
 #include "motor_loss_reaction.h"
 #include "motor_drive_config.h"
 
-#if MOTOR_MAX_RUN_MS >= MOTOR_LOSS_FAILSAFE_MS
-#error "MOTOR_MAX_RUN_MS must stay below MOTOR_LOSS_FAILSAFE_MS"
+#if MOTOR_MAX_RUN_MS < SERVO_TRAVEL_MS + MOTOR_LOSS_FAILSAFE_MS + SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS
+#error "MOTOR_MAX_RUN_MS must cover the whole loss sequence"
 #endif
 
 #if !defined(F_CPU) || F_CPU != SERVO_PWM_CPU_HZ
@@ -45,11 +45,13 @@ static const uint16_t CUE_GAP_MS = SETTING_CUE_GAP_MS;
 static const uint16_t BUTTON_FEEDBACK_DARK_MS = SETTING_BUTTON_FEEDBACK_DARK_MS;
 static const uint16_t SEQUENCE_CUE_MS = SETTING_SEQUENCE_CUE_MS;
 static const uint32_t CUE_TIMEOUT_MS = 2500UL;
+static const uint32_t START_COUNTDOWN_TIMEOUT_MS = 18000UL; // 0005-start-countdown.mp3 is 16.5 s
 static const uint16_t ENTROPY_ACQUIRE_TIMEOUT_MS = 1200U;
 static const uint32_t GAME_OVER_MIN_MS = SETTING_GAME_OVER_MIN_MS;
 static const uint32_t SCORE_PAGE_MS = SETTING_SCORE_PAGE_MS;
 static const uint32_t BUTTON_MAPPING_DEMO_DURATION_MS = 2750UL;
-static const uint16_t IDLE_DANCE_STEP_MS = 70U; // chase speed while waiting for Start
+static const uint16_t IDLE_BREATH_STEP_MS = 20U; // LED refresh interval for the idle breathing fade
+static const uint16_t IDLE_BREATH_PERIOD_MS = 3000U; // dark -> full -> dark
 static const uint32_t MAX_COMPLETED_ROUNDS = UINT32_MAX;
 static const uint32_t EEPROM_MAGIC = 0x53494D4FUL;
 static const uint32_t EEPROM_CHECK_XOR = 0xA55A39C6UL;
@@ -106,9 +108,6 @@ uint32_t stateStartedAt = 0;
 uint32_t idlePageStartedAt = 0;
 uint32_t buttonMappingDemoStartedAt = 0;
 uint32_t idleDanceStepAt = 0;
-uint32_t idleDanceRng = 0x6D2B79F5UL;
-uint8_t idleDanceOff = 0;   // pixels 0..idleDanceOff-1 are dark; all lit at 0, all dark at pixel count
-uint8_t idleDanceColor = 0; // R/G/B/Y, re-picked each cycle
 uint32_t buttonFeedbackStartedAt = 0;
 uint32_t gameOverStartedAt = 0;
 uint32_t audioStartedAt = 0;
@@ -324,23 +323,19 @@ static void beginButtonMappingDemo(uint32_t effectiveRound) {
 }
 
 static void serviceIdleDance(uint32_t now) {
-  if (!elapsed(now, idleDanceStepAt, IDLE_DANCE_STEP_MS)) return;
+  if (!elapsed(now, idleDanceStepAt, IDLE_BREATH_STEP_MS)) return;
   idleDanceStepAt = now;
-  idleDanceRng ^= micros(); // fold in timing jitter so each power-up dances differently
-  if (idleDanceRng == 0U) idleDanceRng = 0x6D2B79F5UL;
-  static const uint8_t palette[4][3] = {
-    {255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 255, 0} // R, G, B, Y (game colors)
-  };
-  // Start with every pixel lit, then turn them off one by one around the ring
-  // until all are dark; then relight everything in a new random color.
-  if (++idleDanceOff > PLAYER_LED_PIXEL_COUNT) {
-    idleDanceOff = 0U;
-    idleDanceColor = (uint8_t)(xorshift32(idleDanceRng) >> 30);
-  }
-  const uint8_t *c = palette[idleDanceColor];
+  // Triangle wave 0..255 over the breath period, squared for a smoother fade.
+  const uint16_t half = IDLE_BREATH_PERIOD_MS / 2U;
+  const uint16_t phase = (uint16_t)(now % IDLE_BREATH_PERIOD_MS);
+  const uint16_t ramp = phase < half ? phase : (uint16_t)(IDLE_BREATH_PERIOD_MS - phase);
+  const uint16_t tri = (uint16_t)(((uint32_t)ramp * 255UL) / half);
+  const uint16_t level = (uint16_t)((tri * tri) / 255U);
   for (uint8_t pixel = 0U; pixel < PLAYER_LED_PIXEL_COUNT; ++pixel) {
-    if (pixel < idleDanceOff) writePlayerPixel(pixel, 0, 0, 0);
-    else writePlayerPixel(pixel, c[0], c[1], c[2]);
+    const PlayerLedRgb &c = PLAYER_LED_COLORS[playerLedStripForPixel(pixel)];
+    writePlayerPixel(pixel, (uint8_t)((c.red * level) / 255U),
+                     (uint8_t)((c.green * level) / 255U),
+                     (uint8_t)((c.blue * level) / 255U));
   }
   showPlayerStrips();
 }
@@ -453,8 +448,27 @@ static void initializeMotorOutputs(void) {
   pinMode(MOTOR_M1B_PIN, OUTPUT);
 }
 
+// The servo moves at constant speed (SERVO_TRAVEL_MS for a full open or close).
+static uint16_t servoFromTicks = 0U;
+static uint16_t servoToTicks = 0U;
+static uint16_t servoCurrentTicks = 0U;
+static uint32_t servoMoveStartedAt = 0U;
+
 static void setServoTarget(uint8_t angle) {
-  writeServoPulseTicks(servoAngleToPulseTicks(angle));
+  servoFromTicks = servoCurrentTicks;
+  servoToTicks = servoGameTicks(angle);
+  servoMoveStartedAt = millis();
+}
+
+static void serviceServo(uint32_t now) {
+  if (servoCurrentTicks == servoToTicks) return;
+  const uint16_t openTicks = servoGameTicks(SERVO_GAME_OVER_EXTEND_ANGLE);
+  const uint16_t closedTicks = servoGameTicks(SERVO_GAME_OVER_RETRACT_ANGLE);
+  const uint16_t fullSpan = openTicks > closedTicks ? openTicks - closedTicks
+                                                    : closedTicks - openTicks;
+  servoCurrentTicks = servoSlewTicks(servoFromTicks, servoToTicks,
+                                     now - servoMoveStartedAt, fullSpan);
+  writeServoPulseTicks(servoCurrentTicks);
 }
 
 static void initializeServoPwm(uint8_t initialAngle) {
@@ -465,7 +479,8 @@ static void initializeServoPwm(uint8_t initialAngle) {
   TCCR1B = 0;
   TCNT1 = 0;
   ICR1 = (uint16_t)SERVO_PWM_TOP_TICKS;
-  setServoTarget(initialAngle);
+  servoCurrentTicks = servoToTicks = servoFromTicks = servoGameTicks(initialAngle);
+  writeServoPulseTicks(servoCurrentTicks); // startup goes straight to this position
   TCCR1A = _BV(COM1A1) | _BV(WGM11); // non-inverting OC1A, WGM13:0 = 14
   TCCR1B = _BV(WGM13) | _BV(WGM12) | _BV(CS11); // prescaler 8
 }
@@ -694,7 +709,7 @@ static void startTrack(uint8_t track, bool gameOverTrack = false) {
   lossAudioError = false;
   audioRunning = mp3Ready;
   audioStartedAt = millis();
-  if (mp3Ready) mp3.playMp3Folder(track); // /mp3/0001-button1.mp3 through /mp3/0007-losing.mp3 (matched by leading digits)
+  if (mp3Ready) mp3.playMp3Folder(track); // /mp3/0001-button1.mp3 through /mp3/0006-play-again.mp3 (matched by leading digits)
 #if defined(WOKWI_SIM)
   if (mp3Ready) {
     Serial.print(F("SIM_AUDIO_START:"));
@@ -716,7 +731,9 @@ static bool serviceCueAudio(uint32_t now) {
     activeAudioTrack = 0;
     return true;
   }
-  if (elapsed(now, audioStartedAt, CUE_TIMEOUT_MS)) {
+  const uint32_t timeoutMs = activeAudioTrack == AUDIO_START_COUNTDOWN_TRACK
+      ? START_COUNTDOWN_TIMEOUT_MS : CUE_TIMEOUT_MS;
+  if (elapsed(now, audioStartedAt, timeoutMs)) {
     stopAudio(); // bounded recovery when the module/card does not report completion
     return true;
   }
@@ -747,6 +764,7 @@ static void applyMotorLossActions(const MotorLossActions &actions) {
 #endif
   }
   if (actions.stopAudio) stopAudio();
+  if (actions.startAudio) startTrack(AUDIO_GAME_OVER_LOSS_TRACK, true);
   if (actions.driveMotor) setMotorForward();
   if (actions.startGame) lossRestartReady = true;
 }
@@ -755,17 +773,16 @@ static void serviceMotorLossReaction(uint32_t now) {
   // Process the hard deadline before any queued finish event. A finish first
   // observed at/after 7 s is not allowed to extend the absolute bound.
   MotorLossActions service = motorLossService(&motorLossReaction, now,
-      SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS);
+      SERVO_TRAVEL_MS, SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS);
   if (service.stopAudio) {
 #if defined(WOKWI_SIM)
     Serial.print(F("SIM_LOSS_WATCHDOG:"));
     Serial.println(now);
 #endif
     audioFinished = false;
-    applyMotorLossActions(service);
-  } else if (service.startGame) {
-    applyMotorLossActions(service);
   }
+  // Also starts the sound and motor once the servo has opened.
+  applyMotorLossActions(service);
 
   if (motorLossReaction.phase == MOTOR_LOSS_PLAYING && lossAudioError) {
 #if defined(WOKWI_SIM)
@@ -793,7 +810,7 @@ static void serviceMotorLossReaction(uint32_t now) {
   }
 
   service = motorLossService(&motorLossReaction, now,
-      SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS);
+      SERVO_TRAVEL_MS, SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS);
   applyMotorLossActions(service);
   if (motorLossReaction.phase == MOTOR_LOSS_READY) {
     servoRetractionPending = false;
@@ -822,13 +839,15 @@ static void beginGameOver(uint32_t now, bool playerLost) {
   gameOverWasPlayerLoss = playerLost;
   lossRestartReady = false;
   lossServoReturnReported = false;
-  startTrack(track, true); // player loss uses AUDIO_GAME_OVER_LOSS_TRACK (7), the only loss file on the SD card
+  // A loss plays AUDIO_GAME_OVER_LOSS_TRACK only after the servo has opened.
+  if (playerLost && mp3Ready) stopAudio();
+  else startTrack(track, true);
   Serial.println(F("GAME_OVER"));
 #if defined(WOKWI_SIM)
   Serial.print(F("SIM_GAME_OVER_START:"));
   Serial.println(gameOverStartedAt);
 #endif
-  MotorLossActions actions = motorLossBegin(&motorLossReaction, audioStartedAt,
+  MotorLossActions actions = motorLossBegin(&motorLossReaction, millis(),
                                               playerLost, mp3Ready);
   if (playerLost && !mp3Ready) {
 #if defined(WOKWI_SIM)
@@ -904,6 +923,7 @@ static void beginGame() {
   logSimulationScoreState();
 #endif
   logButtonMapping(1UL);
+  startTrack(AUDIO_START_COUNTDOWN_TRACK); // round 1 waits for it to finish
   beginButtonMappingDemo(1UL);
   gameState = SHOW_INITIAL_MAPPING;
 }
@@ -1016,22 +1036,25 @@ static void printAverageScore() {
   uint8_t hundredths = 0U;
   if (!scoreStatsAverageHundredths(scoreSampleCount, scoreSum,
                                    &whole, &hundredths)) {
-    Serial.println(F("N/A"));
+    Serial.print(F("N/A"));
     return;
   }
 
   Serial.print((unsigned long)whole);
   Serial.print('.');
   if (hundredths < 10U) Serial.print('0');
-  Serial.println((unsigned int)hundredths);
+  Serial.print((unsigned int)hundredths);
 }
 
+// USB Serial only: the games count and average are never shown on the player LCD.
 static void printGameStats() {
-  Serial.println(F("STATS_HEADER,best_rounds,average_rounds"));
+  Serial.println(F("STATS_HEADER,best_rounds,average_rounds,games_played"));
   Serial.print(F("STATS,"));
   Serial.print((unsigned long)bestScore);
   Serial.print(',');
   printAverageScore();
+  Serial.print(',');
+  Serial.println((unsigned long)totalGamesPlayed);
 }
 
 static void processSerialCommand() {
@@ -1134,10 +1157,15 @@ void setup() {
 
 void loop() {
   const uint32_t now = millis();
+  serviceServo(millis());
   pollSerialStartCommand();
   updateButtons(now);
-  // Start button light: blinks while waiting for a game (IDLE / GAME_OVER), dark during play.
-  digitalWrite(START_LED_PIN, ((gameState == IDLE || gameState == GAME_OVER) && ((now / START_LED_BLINK_MS) & 1UL) == 0UL) ? HIGH : LOW);
+  // Start button light: dark when idle; lit START_LED_BLINK_MS (500 ms) after each Start press.
+  static bool startLedPrev = false;
+  static uint32_t startLedUntil = 0;
+  if (buttons[4].pressed && !startLedPrev && (int32_t)(now - startLedUntil) >= 0) startLedUntil = now + START_LED_BLINK_MS;
+  startLedPrev = buttons[4].pressed;
+  digitalWrite(START_LED_PIN, ((int32_t)(now - startLedUntil) < 0) ? HIGH : LOW);
   if (!serviceLcdInitialization(now)) return;
   if (idlePageStartedAt == 0) {
     startConsumed = buttons[4].pressed;
@@ -1186,7 +1214,7 @@ void loop() {
 
     case SHOW_INITIAL_MAPPING:
       serviceButtonMappingDemo(millis());
-      if (!buttonMappingDemoActive) beginRound(millis());
+      if (!buttonMappingDemoActive && serviceCueAudio(now)) beginRound(millis());
       break;
 
     case PLAY_CUE:

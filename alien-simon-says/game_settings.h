@@ -23,16 +23,17 @@
 //  The motor shares the 5 V supply with the strips and servo. Raise
 //  power or run time only after bench tests, and never without a fuse.
 // ---------------------------------------------------------------------
-// Delay after the servo starts moving before the motor starts (ms).
-// Keeps the servo and motor current peaks apart.
+// On a loss the motor starts as the servo begins to move, and stops after the
+// servo is back at rest. Delay between servo and motor start (ms), which
+// keeps their current peaks apart.
 #define MOTOR_START_LEAD_MS 150UL
 // Soft-start time from stopped to full power (ms). Longer = gentler.
 #define MOTOR_RAMP_MS 300UL
-// Hard stop: the motor never runs longer than this per loss (ms).
-// Must be below 7000 and at least LEAD + RAMP.
-#define MOTOR_MAX_RUN_MS 2500UL
-// Motor power, 1-255. 128 = 50 %, 64 = 25 %, 255 = 100 %.
-#define MOTOR_DUTY_MAX 128U
+// Hard cap on one motor run (ms). It must cover the whole loss sequence:
+// servo travel + 7000 (sound failsafe) + retract allowance. Maximum 15000.
+#define MOTOR_MAX_RUN_MS 13000UL
+// Motor power, 1-255. 51 = 20 %, 128 = 50 %, 255 = 100 %.
+#define MOTOR_DUTY_MAX 51U
 
 // ---------------------------------------------------------------------
 //  LEDs
@@ -42,23 +43,35 @@
 #define PLAYER_LED_BRIGHTNESS 255U
 
 // ---------------------------------------------------------------------
-//  SERVO (real rig only; the Wokwi simulator keeps its own values)
+//  SERVO speed and direction (real rig and simulator)
+// ---------------------------------------------------------------------
+// Time to open or close the arm at constant speed (ms). Larger = slower.
+#define SERVO_TRAVEL_MS 2500UL
+// 1 = reversed (closed 2300 us, 90 deg 1500 us). 0 = closed 700 us.
+#define SERVO_REVERSED 1
+
+// ---------------------------------------------------------------------
+//  SERVO angle and timing (real rig only; the simulator keeps its own)
 // ---------------------------------------------------------------------
 #if !defined(WOKWI_SIM)
-// Game Over arm position, 0-180 degrees. Raise in small steps and check
-// the linkage first; the real travel is not confirmed by this number.
-#define SERVO_GAME_OVER_EXTEND_ANGLE 90U
+// Resting angle, used at power-up and between losses (0-180 degrees).
+#define SERVO_GAME_OVER_RETRACT_ANGLE 90U
+// Game Over arm position: the arm moves from the resting angle to this one
+// and back. Change in small steps and check the linkage first; the real
+// travel is not confirmed by these numbers.
+#define SERVO_GAME_OVER_EXTEND_ANGLE 0U
 // Time the arm stays out (ms).
 #define SERVO_GAME_OVER_HOLD_MS 1000UL
 // Time allowed for the arm to return before the game continues (ms).
-#define SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS 1000UL
+// At least SERVO_TRAVEL_MS.
+#define SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS 2500UL
 #endif
 
 // ---------------------------------------------------------------------
 //  AUDIO
 // ---------------------------------------------------------------------
 // MP3 module volume, 0-30. Start low on a real speaker.
-#define SETTING_AUDIO_VOLUME 3U
+#define SETTING_AUDIO_VOLUME 30U
 
 // ---------------------------------------------------------------------
 //  TIMING (all in milliseconds)
@@ -83,8 +96,8 @@
 #if MOTOR_START_LEAD_MS + MOTOR_RAMP_MS > MOTOR_MAX_RUN_MS
 #error "MOTOR_START_LEAD_MS + MOTOR_RAMP_MS must not exceed MOTOR_MAX_RUN_MS"
 #endif
-#if MOTOR_MAX_RUN_MS >= 7000
-#error "MOTOR_MAX_RUN_MS must stay below the 7000 ms loss failsafe"
+#if MOTOR_MAX_RUN_MS > 15000
+#error "MOTOR_MAX_RUN_MS must not exceed 15000"
 #endif
 #if MOTOR_RAMP_MS < 1
 #error "MOTOR_RAMP_MS must be at least 1"
@@ -96,9 +109,18 @@
 #if SERVO_GAME_OVER_EXTEND_ANGLE > 180
 #error "SERVO_GAME_OVER_EXTEND_ANGLE must be 0-180"
 #endif
+#if SERVO_GAME_OVER_RETRACT_ANGLE > 180
+#error "SERVO_GAME_OVER_RETRACT_ANGLE must be 0-180"
+#endif
 #if SERVO_GAME_OVER_HOLD_MS < 1 || SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS < 1
 #error "Servo hold and retract allowance must be at least 1 ms"
 #endif
+#if SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS < SERVO_TRAVEL_MS
+#error "Retract allowance must be at least SERVO_TRAVEL_MS"
+#endif
+#endif
+#if SERVO_TRAVEL_MS < 20 || SERVO_TRAVEL_MS >= 7000
+#error "SERVO_TRAVEL_MS must be 20-6999"
 #endif
 #if SETTING_AUDIO_VOLUME > 30
 #error "SETTING_AUDIO_VOLUME must be 0-30"

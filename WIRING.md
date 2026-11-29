@@ -47,56 +47,56 @@ Counts from `diagram.json`: **19 parts**, **71 connection entries** = 51 colored
 | 19 | `mp3-tx-resistor:1` | `bb1:1t.b` | n/a (component lead) | Place component legs here: 1 kOhm resistor pin 1 (column 1 top) |
 | 20 | `mp3-tx-resistor:2` | `bb1:1b.f` | n/a (component lead) | Place component legs here: 1 kOhm resistor pin 2 (column 1 bottom; to DFPlayer RX #34) |
 | 21 | `uno:6` | `bb1:6t.a` | Blue (#0000FF) | Button signal: Uno D6 to red play button (Button 1, leftmost) |
-| 22 | `uno:7` | `bb1:12t.a` | Cyan (#00FFFF) | Button signal: Uno D7 to green play button (Button 2) |
-| 23 | `uno:8` | `bb1:18t.a` | Magenta (#FF00FF) | Button signal: Uno D8 to blue play button (Button 3) |
-| 24 | `uno:9` | `bb1:7t.a` | Steel blue (#4682B4) | Servo signal: Uno D9 (Timer1 OC1A) to row 7; then servo PWM via #46 |
-| 25 | `uno:A0` | `bb1:24t.a` | Indigo (#4B0082) | Button signal: Uno A0 to yellow play button (Button 4) |
-| 26 | `uno:A1` | `bb1:30t.a` | Chartreuse (#7FFF00) | Button signal: Uno A1 to Start button (lead 1) |
-| 27 | `bb1:4b.j` | `bb1:10b.j` | Rose (#FF007F) | Button GND return chain: row 4 bottom to row 10 bottom |
-| 28 | `bb1:10b.i` | `bb1:16b.i` | Orchid (#DA70D6) | Button GND return chain: row 10 bottom to row 16 bottom |
-| 29 | `bb1:16b.j` | `bb1:22b.j` | Olive drab (#6B8E23) | Button GND return chain: row 16 bottom to row 22 bottom |
-| 30 | `bb1:22b.i` | `bb1:28b.i` | Violet (#8F00FF) | Button GND return chain: row 22 bottom to row 28 bottom |
-| 31 | `bb1:28b.j` | `bb1:bn.25` | Jade (#00A86B) | Button GND return chain: row 28 bottom to logic GND rail bn.25 |
-| 32 | `uno:GND.1` | `bb1:bn.1` | Azure (#007FFF) | Logic GND: Uno GND.1 to logic GND rail bn.1 |
-| 33 | `uno:11` | `bb1:1t.a` | Plum (#8E4585) | UART TX (SoftwareSerial): Uno D11 to column 1 top, through 1 kOhm resistor (#19) |
-| 34 | `bb1:1b.g` | `dfplayer-mock:RX` | Spring green (#00FA9A) | UART TX (SoftwareSerial): resistor pin 2 (column 1 bottom) to DFPlayer RX |
-| 35 | `dfplayer-mock:TX` | `bb1:5t.a` | Cobalt (#0047AB) | UART RX (SoftwareSerial): DFPlayer TX to column 5 top |
-| 36 | `bb1:5t.b` | `uno:10` | Coral (#FF7F50) | UART RX (SoftwareSerial): column 5 bottom group to Uno D10 |
-| 37 | `dfplayer-mock:GND` | `bb1:bn.24` | Emerald (#50C878) | Logic GND: DFPlayer GND to logic GND rail bn.24 |
-| 38 | `uno:5V` | `bb1:tp.1` | Turquoise (#40E0D0) | Logic +5 V: Uno 5V pin to logic +5 V rail tp.1 |
-| 39 | `bb1:tp.5` | `dfplayer-mock:VCC` | Lime green (#32CD32) | Logic +5 V: logic +5 V rail tp.5 to DFPlayer VCC |
-| 40 | `dfplayer-mock:SPK1` | `visual-speaker:SPK1` | Hunter green (#355E3B) | Speaker: DFPlayer SPK1 to speaker lead 1 (direct wire, not via breadboard) |
-| 41 | `dfplayer-mock:SPK2` | `visual-speaker:SPK2` | Yellow green (#9ACD32) | Speaker: DFPlayer SPK2 to speaker lead 2 (direct wire, not via breadboard) |
-| 42 | `uno:A4` | `lcd:SDA` | Navy (#000080) | LCD SDA (I2C): Uno A4 to Grove LCD SDA |
-| 43 | `uno:A5` | `lcd:SCL` | Burnt orange (#CC5500) | LCD SCL (I2C): Uno A5 to Grove LCD SCL |
-| 44 | `bb1:bn.22` | `lcd:GND` | Medium purple (#9370DB) | Logic GND: logic GND rail bn.22 to LCD GND |
-| 45 | `bb1:tp.22` | `lcd:VCC` | Maroon (#800000) | Logic +5 V: logic +5 V rail tp.22 to LCD VCC |
-| 46 | `bb1:7t.b` | `servo-visual-only:PWM` | Lime (#BFFF00) | Servo signal: column 7 bottom (fed from D9 via #24) to servo PWM |
-| 47 | `uno:GND.2` | `bb1:tn.1` | Sky blue (#00BFFF) | Common ground: Uno GND.2 to external GND rail tn.1 |
-| 48 | `servo-visual-only:GND` | `bb1:tn.2` | Ultramarine (#3F00FF) | Servo GND: servo GND to external GND rail tn.2 |
-| 49 | `barrel-jack-breakout:GND` | `bb1:tn.3` | Light sea green (#20B2AA) | External GND: barrel breakout GND to external GND rail tn.3 |
-| 50 | `servo-visual-only:V+` | `bb1:bp.2` | Crimson (#DC143C) | Servo power: servo V+ to external +5 V rail bp.2 |
-| 51 | `barrel-jack-breakout:5V` | `bb1:bp.3` | Deep pink (#C71585) | External +5 V: barrel breakout 5V to external +5 V rail bp.3 |
-| 52 | `barrel-jack-breakout:5V` | `bb1:tp.2` | Bronze (#CD7F32) | Logic +5 V feed: barrel breakout 5V to logic +5 V rail tp.2 (single-supply design) |
+| 22 | `uno:7` | `bb1:12t.a` | Orange (#FFA500) | Button signal: Uno D7 to green play button (Button 2) |
+| 23 | `uno:8` | `bb1:18t.a` | Grey (#808080) | Button signal: Uno D8 to blue play button (Button 3) |
+| 24 | `uno:9` | `bb1:7t.a` | Yellow (#FFFF00) | Servo signal: Uno D9 (Timer1 OC1A) to row 7; then servo PWM via #46 |
+| 25 | `uno:A0` | `bb1:24t.a` | Yellow (#FFFF00) | Button signal: Uno A0 to yellow play button (Button 4) |
+| 26 | `uno:A1` | `bb1:30t.a` | Yellow (#FFFF00) | Button signal: Uno A1 to Start button (lead 1) |
+| 27 | `bb1:4b.j` | `bb1:10b.j` | Red (#FF0000) | Button GND return chain: row 4 bottom to row 10 bottom |
+| 28 | `bb1:10b.i` | `bb1:16b.i` | White (#FFFFFF) | Button GND return chain: row 10 bottom to row 16 bottom |
+| 29 | `bb1:16b.j` | `bb1:22b.j` | Orange (#FFA500) | Button GND return chain: row 16 bottom to row 22 bottom |
+| 30 | `bb1:22b.i` | `bb1:28b.i` | Yellow (#FFFF00) | Button GND return chain: row 22 bottom to row 28 bottom |
+| 31 | `bb1:28b.j` | `bb1:bn.25` | Bright green (#00FF00) | Button GND return chain: row 28 bottom to logic GND rail bn.25 |
+| 32 | `uno:GND.1` | `bb1:bn.1` | Black (#000000) | Logic GND: Uno GND.1 to logic GND rail bn.1 |
+| 33 | `uno:11` | `bb1:1t.a` | Purple (#800080) | UART TX (SoftwareSerial): Uno D11 to column 1 top, through 1 kOhm resistor (#19) |
+| 34 | `bb1:1b.g` | `dfplayer-mock:RX` | Bright green (#00FF00) | UART TX (SoftwareSerial): resistor pin 2 (column 1 bottom) to DFPlayer RX |
+| 35 | `dfplayer-mock:TX` | `bb1:5t.a` | Black (#000000) | UART RX (SoftwareSerial): DFPlayer TX to column 5 top |
+| 36 | `bb1:5t.b` | `uno:10` | Blue (#0000FF) | UART RX (SoftwareSerial): column 5 bottom group to Uno D10 |
+| 37 | `dfplayer-mock:GND` | `bb1:bn.24` | Black (#000000) | Logic GND: DFPlayer GND to logic GND rail bn.24 |
+| 38 | `uno:5V` | `bb1:tp.1` | Red (#FF0000) | Logic +5 V: Uno 5V pin to logic +5 V rail tp.1 |
+| 39 | `bb1:tp.5` | `dfplayer-mock:VCC` | Red (#FF0000) | Logic +5 V: logic +5 V rail tp.5 to DFPlayer VCC |
+| 40 | `dfplayer-mock:SPK1` | `visual-speaker:SPK1` | Grey (#808080) | Speaker: DFPlayer SPK1 to speaker lead 1 (direct wire, not via breadboard) |
+| 41 | `dfplayer-mock:SPK2` | `visual-speaker:SPK2` | Grey (#808080) | Speaker: DFPlayer SPK2 to speaker lead 2 (direct wire, not via breadboard) |
+| 42 | `uno:A4` | `lcd:SDA` | White (#FFFFFF) | LCD SDA (I2C): Uno A4 to Grove LCD SDA |
+| 43 | `uno:A5` | `lcd:SCL` | Bright green (#00FF00) | LCD SCL (I2C): Uno A5 to Grove LCD SCL |
+| 44 | `bb1:bn.22` | `lcd:GND` | Black (#000000) | Logic GND: logic GND rail bn.22 to LCD GND |
+| 45 | `bb1:tp.22` | `lcd:VCC` | Orange (#FFA500) | Logic +5 V: logic +5 V rail tp.22 to LCD VCC |
+| 46 | `bb1:7t.b` | `servo-visual-only:PWM` | Yellow (#FFFF00) | Servo signal: column 7 bottom (fed from D9 via #24) to servo PWM |
+| 47 | `uno:GND.2` | `bb1:tn.1` | Black (#000000) | Common ground: Uno GND.2 to external GND rail tn.1 |
+| 48 | `servo-visual-only:GND` | `bb1:tn.2` | Black (#000000) | Servo GND: servo GND to external GND rail tn.2 |
+| 49 | `barrel-jack-breakout:GND` | `bb1:tn.3` | Light brown (#C4A484) | External GND: barrel breakout GND to external GND rail tn.3 |
+| 50 | `servo-visual-only:V+` | `bb1:bp.2` | Orange (#FFA500) | Servo power: servo V+ to external +5 V rail bp.2 |
+| 51 | `barrel-jack-breakout:5V` | `bb1:bp.3` | Red (#FF0000) | External +5 V: barrel breakout 5V to external +5 V rail bp.3 |
+| 52 | `barrel-jack-breakout:5V` | `bb1:tp.2` | Red (#FF0000) | Logic +5 V feed: barrel breakout 5V to logic +5 V rail tp.2 (single-supply design) |
 | 53 | `uno:2` | `neopixel-red:DIN` | Yellow (#FFFF00) | LED data: Uno D2 to red strip DIN |
 | 54 | `uno:3` | `neopixel-green:DIN` | Yellow (#FFFF00) | LED data: Uno D3 to green strip DIN |
-| 55 | `uno:4` | `neopixel-blue:DIN` | Yellow (#FFFF00) | LED data: Uno D4 to blue strip DIN |
+| 55 | `uno:13` | `neopixel-blue:DIN` | Yellow (#FFFF00) | LED data: Uno D13 to blue strip DIN |
 | 56 | `uno:12` | `neopixel-yellow:DIN` | Yellow (#FFFF00) | LED data: Uno D12 to yellow strip DIN |
-| 57 | `neopixel-red:VSS` | `bb1:tn.14` | Bright green (#00FF00) | Strip GND (VSS): red strip VSS to external GND rail tn.14 |
-| 58 | `neopixel-green:VSS` | `bb1:tn.10` | White (#FFFFFF) | Strip GND (VSS): green strip VSS to external GND rail tn.10 |
-| 59 | `neopixel-blue:VSS` | `bb1:tn.11` | Brown (#A52A2A) | Strip GND (VSS): blue strip VSS to external GND rail tn.11 |
-| 60 | `neopixel-yellow:VSS` | `bb1:tn.16` | Dark green (#006400) | Strip GND (VSS): yellow strip VSS to external GND rail tn.16 |
+| 57 | `neopixel-red:VSS` | `bb1:tn.14` | White (#FFFFFF) | Strip GND (VSS): red strip VSS to external GND rail tn.14 |
+| 58 | `neopixel-green:VSS` | `bb1:tn.15` | Grey (#808080) | Strip GND (VSS): green strip VSS to external GND rail tn.15 |
+| 59 | `neopixel-blue:VSS` | `bb1:tn.13` | Brown (#A52A2A) | Strip GND (VSS): blue strip VSS to external GND rail tn.13 |
+| 60 | `neopixel-yellow:VSS` | `bb1:tn.16` | Purple (#800080) | Strip GND (VSS): yellow strip VSS to external GND rail tn.16 |
 | 61 | `neopixel-red:VDD` | `bb1:bp.14` | Red (#FF0000) | Strip power (VDD): red strip VDD to external +5 V rail bp.14 |
-| 62 | `neopixel-green:VDD` | `bb1:bp.10` | Orange (#FFA500) | Strip power (VDD): green strip VDD to external +5 V rail bp.10 |
-| 63 | `neopixel-blue:VDD` | `bb1:bp.11` | Orange (#FFA500) | Strip power (VDD): blue strip VDD to external +5 V rail bp.11 |
+| 62 | `neopixel-green:VDD` | `bb1:bp.15` | Orange (#FFA500) | Strip power (VDD): green strip VDD to external +5 V rail bp.15 |
+| 63 | `neopixel-blue:VDD` | `bb1:bp.13` | Orange (#FFA500) | Strip power (VDD): blue strip VDD to external +5 V rail bp.13 |
 | 64 | `neopixel-yellow:VDD` | `bb1:bp.16` | Red (#FF0000) | Strip power (VDD): yellow strip VDD to external +5 V rail bp.16 |
-| 65 | `motor-driver-mdd3a:GND` | `bb1:bn.5` | Slate gray (#708090) | Motor driver logic GND: MDD3A GND to logic GND rail bn.5 |
-| 66 | `uno:5` | `motor-driver-mdd3a:M1A` | Forest green (#228B22) | Motor control: Uno D5 to MDD3A M1A (PWM forward) |
-| 67 | `uno:A2` | `motor-driver-mdd3a:M1B` | Pumpkin (#FF7518) | Motor control: Uno A2 to MDD3A M1B (held LOW) |
-| 68 | `motor-driver-mdd3a:VB_MINUS` | `bb1:tn.7` | Sea green (#2E8B57) | Motor driver power return: MDD3A VB- to external GND rail tn.7 |
-| 69 | `motor-driver-mdd3a:VB_PLUS` | `bb1:bp.4` | Orange-red (#FF4500) | Motor driver power +: MDD3A VB+ to external +5 V rail bp.4 |
-| 70 | `motor-driver-mdd3a:M1_OUT_A` | `motor-fit0458:MOTOR_PLUS` | Purple (#800080) | Motor output: MDD3A M1_OUT_A to FIT0458 MOTOR_PLUS |
-| 71 | `motor-driver-mdd3a:M1_OUT_B` | `motor-fit0458:MOTOR_MINUS` | Royal blue (#4169E1) | Motor output: MDD3A M1_OUT_B to FIT0458 MOTOR_MINUS |
+| 65 | `motor-driver-mdd3a:GND` | `bb1:bn.5` | Black (#000000) | Motor driver logic GND: MDD3A GND to logic GND rail bn.5 |
+| 66 | `uno:5` | `motor-driver-mdd3a:M1A` | Grey (#808080) | Motor control: Uno D5 to MDD3A M1A (PWM forward) |
+| 67 | `uno:A2` | `motor-driver-mdd3a:M1B` | Dark blue (#00008B) | Motor control: Uno A2 to MDD3A M1B (held LOW) |
+| 68 | `motor-driver-mdd3a:VB_MINUS` | `bb1:tn.7` | Black (#000000) | Motor driver power return: MDD3A VB- to external GND rail tn.7 |
+| 69 | `motor-driver-mdd3a:VB_PLUS` | `bb1:bp.4` | Orange (#FFA500) | Motor driver power +: MDD3A VB+ to external +5 V rail bp.4 |
+| 70 | `motor-driver-mdd3a:M1_OUT_A` | `motor-fit0458:MOTOR_PLUS` | Red (#FF0000) | Motor output: MDD3A M1_OUT_A to FIT0458 MOTOR_PLUS |
+| 71 | `motor-driver-mdd3a:M1_OUT_B` | `motor-fit0458:MOTOR_MINUS` | Black (#000000) | Motor output: MDD3A M1_OUT_B to FIT0458 MOTOR_MINUS |
 
 ## 2. Build order (grouped)
 
@@ -152,7 +152,7 @@ Place the button component legs (#1-#18). Wire the Uno pins: buttons (#21-#23, #
 - **#43** `uno:A5` -> `lcd:SCL`: LCD SCL (I2C): Uno A5 to Grove LCD SCL
 - **#53** `uno:2` -> `neopixel-red:DIN`: LED data: Uno D2 to red strip DIN
 - **#54** `uno:3` -> `neopixel-green:DIN`: LED data: Uno D3 to green strip DIN
-- **#55** `uno:4` -> `neopixel-blue:DIN`: LED data: Uno D4 to blue strip DIN
+- **#55** `uno:13` -> `neopixel-blue:DIN`: LED data: Uno D13 to blue strip DIN
 - **#56** `uno:12` -> `neopixel-yellow:DIN`: LED data: Uno D12 to yellow strip DIN
 - **#66** `uno:5` -> `motor-driver-mdd3a:M1A`: Motor control: Uno D5 to MDD3A M1A (PWM forward)
 - **#67** `uno:A2` -> `motor-driver-mdd3a:M1B`: Motor control: Uno A2 to MDD3A M1B (held LOW)
@@ -179,15 +179,15 @@ LCD SDA/SCL are in B (#42, #43). Power: GND from `bn.22` (#44), VCC from `tp.22`
 
 ### E) LED strips (power and return; data is in B)
 
-Each strip: VSS to `tn` (#57-#60), VDD to `bp` (#61-#64). Data pins (D2/D3/D4/D12) are wires #53-#56 in B. DOUT and VDD.2/VSS.2 are not used.
+Each strip: VSS to `tn` (#57-#60), VDD to `bp` (#61-#64). Data pins (D2/D3/D13/D12) are wires #53-#56 in B. DOUT and VDD.2/VSS.2 are not used.
 
 - **#57** `neopixel-red:VSS` -> `bb1:tn.14`: Strip GND (VSS): red strip VSS to external GND rail tn.14
-- **#58** `neopixel-green:VSS` -> `bb1:tn.10`: Strip GND (VSS): green strip VSS to external GND rail tn.10
-- **#59** `neopixel-blue:VSS` -> `bb1:tn.11`: Strip GND (VSS): blue strip VSS to external GND rail tn.11
+- **#58** `neopixel-green:VSS` -> `bb1:tn.15`: Strip GND (VSS): green strip VSS to external GND rail tn.15
+- **#59** `neopixel-blue:VSS` -> `bb1:tn.13`: Strip GND (VSS): blue strip VSS to external GND rail tn.13
 - **#60** `neopixel-yellow:VSS` -> `bb1:tn.16`: Strip GND (VSS): yellow strip VSS to external GND rail tn.16
 - **#61** `neopixel-red:VDD` -> `bb1:bp.14`: Strip power (VDD): red strip VDD to external +5 V rail bp.14
-- **#62** `neopixel-green:VDD` -> `bb1:bp.10`: Strip power (VDD): green strip VDD to external +5 V rail bp.10
-- **#63** `neopixel-blue:VDD` -> `bb1:bp.11`: Strip power (VDD): blue strip VDD to external +5 V rail bp.11
+- **#62** `neopixel-green:VDD` -> `bb1:bp.15`: Strip power (VDD): green strip VDD to external +5 V rail bp.15
+- **#63** `neopixel-blue:VDD` -> `bb1:bp.13`: Strip power (VDD): blue strip VDD to external +5 V rail bp.13
 - **#64** `neopixel-yellow:VDD` -> `bb1:bp.16`: Strip power (VDD): yellow strip VDD to external +5 V rail bp.16
 
 ### F) Servo
@@ -343,17 +343,17 @@ Tick each pin when wired. Every pin used by the diagram is listed, with the wire
 | Done | Pin | Wire # | Arrives at |
 |:---:|---|---:|---|
 | [ ] | `DIN` | 54 | `uno:3` |
-| [ ] | `VSS` | 58 | `bb1:tn.10` |
-| [ ] | `VDD` | 62 | `bb1:bp.10` |
+| [ ] | `VSS` | 58 | `bb1:tn.15` |
+| [ ] | `VDD` | 62 | `bb1:bp.15` |
 | [ ] | `DOUT`, `VDD.2`, `VSS.2` | - | not connected (leave open) |
 
 ### neopixel-blue (`wokwi-led-strip`)
 
 | Done | Pin | Wire # | Arrives at |
 |:---:|---|---:|---|
-| [ ] | `DIN` | 55 | `uno:4` |
-| [ ] | `VSS` | 59 | `bb1:tn.11` |
-| [ ] | `VDD` | 63 | `bb1:bp.11` |
+| [ ] | `DIN` | 55 | `uno:13` |
+| [ ] | `VSS` | 59 | `bb1:tn.13` |
+| [ ] | `VDD` | 63 | `bb1:bp.13` |
 | [ ] | `DOUT`, `VDD.2`, `VSS.2` | - | not connected (leave open) |
 
 ### neopixel-yellow (`wokwi-led-strip`)
@@ -419,7 +419,7 @@ Nothing here is energization approval. Work through every item with the supply O
 |---|---|---|
 | Switch lug 1 | Blue | `A1` (INPUT_PULLUP) |
 | Switch lug 2 (opposite outer lug) | add 4th wire | `GND` |
-| LED `+` | Red | `A3` (`START_LED_PIN`, direct; user reports LED rating verified for 5 V) |
+| LED `+` | Red | `A3` (`START_LED_PIN`) direct, no resistor; the ring's ground is the button's common switch wire |
 | LED `-` | Black | `GND` |
 
-Diagram: modeled as a separate `led-start` LED (`uno:A3` -> anode, cathode -> `bb1:bn.26`); Wokwi has no 4-terminal illuminated button. Firmware blinks the LED every 500 ms in IDLE/GAME_OVER, off during play.
+Diagram: modeled as a separate `led-start` LED (`uno:A3` -> anode (direct); cathode -> `bb1:28b.h`, the button's common/GND column); The real button has 3 wires (2 switch + 1 light; the light shares the common switch wire), so the `led-start:C` LED cathode is drawn as a breadboard-hole lead (no wire shown); nothing is wired on the bench. Firmware blinks the LED every 500 ms in IDLE/GAME_OVER, off during play.

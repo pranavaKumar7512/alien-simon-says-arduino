@@ -42,10 +42,10 @@ class GameSettingsTest(unittest.TestCase):
     def test_documented_default_values(self):
         _, out, _ = compile_probe([])
         values = parse(out)
-        self.assertEqual(values["MOTOR_DUTY_MAX"], "128")
-        self.assertEqual(values["MOTOR_MAX_RUN_MS"], "2500")
+        self.assertEqual(values["MOTOR_DUTY_MAX"], "51")
+        self.assertEqual(values["MOTOR_MAX_RUN_MS"], "13000")
         self.assertEqual(values["PLAYER_LED_BRIGHTNESS"], "255")
-        self.assertEqual(values["SERVO_GAME_OVER_EXTEND_ANGLE"], "90")
+        self.assertEqual(values["SERVO_GAME_OVER_EXTEND_ANGLE"], "0")
 
     def test_command_line_override_wins_over_the_header_defaults(self):
         code, out, err = compile_probe(
@@ -58,7 +58,7 @@ class GameSettingsTest(unittest.TestCase):
 
     def test_edited_settings_file_changes_the_values(self):
         text = SETTINGS.read_text(encoding="utf-8")
-        edited = text.replace("#define MOTOR_DUTY_MAX 128U", "#define MOTOR_DUTY_MAX 100U").replace(
+        edited = text.replace("#define MOTOR_DUTY_MAX 51U", "#define MOTOR_DUTY_MAX 100U").replace(
             "#define SETTING_AUDIO_VOLUME 3U", "#define SETTING_AUDIO_VOLUME 9U"
         )
         self.assertNotEqual(text, edited)
@@ -85,7 +85,7 @@ class GameSettingsTest(unittest.TestCase):
         cases = [
             ["-DMOTOR_DUTY_MAX=300U"],
             ["-DMOTOR_DUTY_MAX=0U"],
-            ["-DMOTOR_MAX_RUN_MS=7000UL"],
+            ["-DMOTOR_MAX_RUN_MS=15001UL"],
             ["-DMOTOR_MAX_RUN_MS=400UL"],  # smaller than lead + ramp
             ["-DPLAYER_LED_BRIGHTNESS=300U"],
             ["-DSERVO_GAME_OVER_EXTEND_ANGLE=200U"],

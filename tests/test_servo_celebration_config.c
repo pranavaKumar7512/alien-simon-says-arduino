@@ -12,11 +12,7 @@ static void recordServoPulse(uint16_t ticks) {
 }
 
 int main(void) {
-#if defined(WOKWI_SIM)
-  const uint8_t extendAngle = 180U;
-#else
-  const uint8_t extendAngle = 90U;
-#endif
+  const uint8_t extendAngle = 0U;
 
   // A successful round (or technical Game Over) must never extend the servo.
   assert(!servoWriteGameOverTargetIfLost(false, extendAngle, recordServoPulse));
@@ -25,7 +21,7 @@ int main(void) {
   // The loss path emits exactly one extension target.
   assert(servoWriteGameOverTargetIfLost(true, extendAngle, recordServoPulse));
   assert(pulseTraceCount == 1U);
-  assert(pulseTrace[0] == servoAngleToPulseTicks(extendAngle));
+  assert(pulseTrace[0] == servoGameTicks(extendAngle));
   assert(!servoWriteGameOverTargetIfLost(true, extendAngle, 0));
   assert(pulseTraceCount == 1U);
 
@@ -53,17 +49,28 @@ int main(void) {
     assert(ticks <= SERVO_DEFAULT_MAX_PULSE_US * SERVO_TIMER_TICKS_PER_US);
   }
 
+  // Reversed direction and constant-speed travel.
+  assert(SERVO_TRAVEL_MS == 2500UL);
+  assert(servoGameTicks(0U) == 4600U);   // closed: 2300 us
+  assert(servoGameTicks(90U) == 3000U);  // open: 1500 us
+  assert(servoSlewTicks(4600U, 3000U, 0U, 1600U) == 4600U);
+  assert(servoSlewTicks(4600U, 3000U, 1250U, 1600U) == 3800U);
+  assert(servoSlewTicks(4600U, 3000U, 2500U, 1600U) == 3000U);
+  assert(servoSlewTicks(3800U, 4600U, 625U, 1600U) == 4200U); // closing from half open
+  assert(servoSlewTicks(3800U, 4600U, 1250U, 1600U) == 4600U);
+  assert(servoSlewTicks(3000U, 3000U, 100U, 1600U) == 3000U);
+
 #if defined(WOKWI_SIM)
-  assert(SERVO_GAME_OVER_EXTEND_ANGLE == 180U);
-  assert(SERVO_GAME_OVER_RETRACT_ANGLE == 0U);
+  assert(SERVO_GAME_OVER_EXTEND_ANGLE == 0U);
+  assert(SERVO_GAME_OVER_RETRACT_ANGLE == 180U);
   assert(SERVO_GAME_OVER_HOLD_MS == 3000UL);
   assert(SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS == 3000UL);
   puts("Wokwi game-over servo config tests passed");
 #else
-  assert(SERVO_GAME_OVER_EXTEND_ANGLE == 90U);
-  assert(SERVO_GAME_OVER_RETRACT_ANGLE == 0U);
+  assert(SERVO_GAME_OVER_EXTEND_ANGLE == 0U);
+  assert(SERVO_GAME_OVER_RETRACT_ANGLE == 90U);
   assert(SERVO_GAME_OVER_HOLD_MS == 1000UL);
-  assert(SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS == 1000UL);
+  assert(SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS == 2500UL);
   puts("Physical game-over servo config tests passed");
 #endif
   return 0;

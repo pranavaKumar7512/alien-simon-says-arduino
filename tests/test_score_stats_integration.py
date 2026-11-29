@@ -69,11 +69,11 @@ class ScoreStatsIntegrationTests(unittest.TestCase):
         self.assertIn('serialCommandEquals("START")', process)
 
         report = function_body("printGameStats")
-        for column in ("best_rounds", "average_rounds"):
+        for column in ("best_rounds", "average_rounds", "games_played"):
             self.assertIn(column, report)
         self.assertNotIn("sessions", report)
         self.assertNotIn("score_samples", report)
-        self.assertNotIn("totalGamesPlayed", report)
+        self.assertIn("totalGamesPlayed", report)  # owner-only, over USB Serial
         self.assertNotIn("scoreSampleCount", report)
         self.assertIn("bestScore", report)
         self.assertIn("printAverageScore();", report)

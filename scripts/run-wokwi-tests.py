@@ -25,8 +25,8 @@ BUTTONS = BUTTON_PARTS_BY_POSITION
 BUTTON_MAPPING_SEED_SALT = 0xB5297A4D
 BUTTON_MAPPING_FALLBACK_SEED = 0x68E31DA4
 BUTTON_MAPPING_DEMO_MS = 2750
-ROUND_CELEBRATION_TRACK = 6
-GAME_OVER_LOSS_TRACK = 7
+ROUND_CELEBRATION_TRACK = 7
+GAME_OVER_LOSS_TRACK = 6
 GAME_OVER_MIN_MS = 3000
 SERVO_GAME_OVER_HOLD_MS = 3000
 SERVO_GAME_OVER_RETRACT_ALLOWANCE_MS = 3000
@@ -722,11 +722,11 @@ def validate_transcript(name: str, plans: list[GamePlan], completion_delay_ms: i
                 drained_lines[0] < game_over_stop[0] < game_starts[1] and
                 game_starts[1] < ready_lines[1]):
             raise RuntimeError("Game Over completion must follow the wrong answer, drain before stop, and reach input in the next game")
-        prior_audio_starts = [i for i, line in enumerate(lines[:game_over_start[0]])
-                              if re.match(r"SIM_AUDIO_START:(\d+)", line)]
-        if len(prior_audio_starts) < 2:
-            raise RuntimeError("Game Over audio start must be present before its state marker")
-        game_over_track = int(re.match(r"SIM_AUDIO_START:(\d+)", lines[prior_audio_starts[-1]]).group(1))
+        loss_starts = [i for i in range(game_over_start[0] + 1, drained_lines[0])
+                       if re.match(r"SIM_AUDIO_START:(\d+)", lines[i])]
+        if not loss_starts:
+            raise RuntimeError("Game Over audio must start after its state marker")
+        game_over_track = int(re.match(r"SIM_AUDIO_START:(\d+)", lines[loss_starts[-1]]).group(1))
         drained_track = int(re.match(r"SIM_GAMEOVER_EVENT_DRAINED:(\d+)", lines[drained_lines[0]]).group(1))
         if game_over_track != GAME_OVER_LOSS_TRACK:
             raise RuntimeError("player-loss Game Over must play its dedicated track")
@@ -801,11 +801,12 @@ def validate_transcript(name: str, plans: list[GamePlan], completion_delay_ms: i
                 game_over[0] < extensions[0] < queued[0] < retract[0] < retract_done[0] <
                 game_over_stop[0] < reset_lines[1] < game_starts[2] < ready_lines[3]):
             raise RuntimeError("Start must reset after a completed round and defer a queued reset until the wrong-answer loss and servo return finish")
+        # Start may interrupt while the servo is still opening, before any loss sound.
         loss_audio_starts = [
-            int(match.group(1)) for line in lines[:game_over[0]]
+            int(match.group(1)) for line in lines[game_over[0]:retract[0]]
             if (match := re.fullmatch(r"SIM_AUDIO_START:(\d+)", line)) is not None
         ]
-        if not loss_audio_starts or loss_audio_starts[-1] != GAME_OVER_LOSS_TRACK:
+        if any(track != GAME_OVER_LOSS_TRACK for track in loss_audio_starts):
             raise RuntimeError("player-loss Game Over must play its dedicated track")
 
         game_count_states = []
@@ -863,7 +864,7 @@ def validate_transcript(name: str, plans: list[GamePlan], completion_delay_ms: i
                 extensions[0] < retract[0] < retract_done[0] < game_over_stop[0]):
             raise RuntimeError("servo must stay still for three successful rounds and return only after a wrong answer")
         loss_audio_starts = [
-            int(match.group(1)) for line in lines[:game_over[0]]
+            int(match.group(1)) for line in lines[extensions[0]:retract[0]]
             if (match := re.fullmatch(r"SIM_AUDIO_START:(\d+)", line)) is not None
         ]
         if not loss_audio_starts or loss_audio_starts[-1] != GAME_OVER_LOSS_TRACK:
