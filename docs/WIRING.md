@@ -397,9 +397,9 @@ Tick each pin when wired. Every pin used by the diagram is listed, with the wire
 Nothing here is energization approval. Work through every item with the supply OFF and disconnected.
 
 1. [ ] USB unplugged. Barrel jack unplugged from the Uno. External supply OFF and disconnected.
-2. [ ] Single supply: confirm the supply is a regulated 5 V source, fused or current-limited, and sized for Uno + LCD + DFPlayer + servo + motor + 4 strips. Confirm polarity at the breakout (+ to 5V, - to GND) with a meter before connecting.
+2. [ ] Single supply: confirm the supply is a regulated, current-limited 5 V source sized for Uno + LCD + DFPlayer + servo + motor + 4 strips. Confirm polarity at the breakout (+ to 5V, - to GND) with a meter before connecting.
 3. [ ] Confirm the breadboard rails and jumper wires are rated for the combined load. The user's breadboard rating is a user report only and is NOT independently verified.
-4. [ ] Motor stall current can reach about 2.8 A. Fit a fuse (about 3-5 A) and a 470-1000 uF capacitor at MDD3A VB+/VB-. Never connect motor VB+ to Uno 5V, USB or VIN. Never use the 9 V battery (FIT0458 is rated 3-7.5 V).
+4. [ ] Motor stall current can reach about 2.8 A. Never connect motor VB+ to Uno 5V, USB or VIN. Never use the 9 V battery (FIT0458 is rated 3-7.5 V).
 5. [ ] Measure the shared 5 V supply under strips + servo + motor before trusting it. Do not run full-white strips and the motor together until the current is measured.
 6. [ ] Motor driver: check the real MDD3A silkscreen and truth table (High/Low forward, Low/Low stop). D5 and A2 float during Uno reset/upload and there are no external pull-downs. With the motor disconnected, power the driver, hold the Uno in reset and meter M1A/M1B to GND. If they are not near 0 V, add 10 kOhm pull-downs from each input to GND.
 7. [ ] Motor test order: motor disconnected while watching M1A/M1B, then unloaded, then loaded.
