@@ -3,7 +3,7 @@
 NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules, graphify second-brain) and `README.md` (authoritative wiring, power gates, full command list) before substantial work. Not a git repo.
 
 ## Hardware / firmware summary
-- Four 6-pixel WS2812B strips in firmware on red D2, green D12, blue D4, yellow D3 (yellow colour {255,140,0}; diagram.json not yet updated to match) (Adafruit NeoPixel 1.15.5).
+- Four 6-pixel WS2812B strips in firmware on red D2, green D12, blue D4, yellow D3 (yellow colour {255,140,0}) (Adafruit NeoPixel 1.15.5).
 - DFPlayer (MP3-TF-16P) via SoftwareSerial D10(RX)/D11(TX); Timer1 servo PWM on D9. **Timer1 is reserved for the servo: never `analogWrite` D9/D10.**
 - Grove JHD1804 LCD over I2C. Wokwi custom chips in `chips/`.
 - Core arduino:avr@1.8.8, DFRobotDFPlayerMini@1.0.6, SIMON@0.1.5, Entropy (pinned git commit).
@@ -30,7 +30,7 @@ NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules
 ## Conventions
 - After changing supported code, refresh the graph per `../AGENTS.md` (`GRAPHIFY_OUT=../second-brain/graphify-out graphify update .`). Never create another `graphify-out`.
 - Diagram wire colors (user-chosen standard scheme, 2026-11-23): +5V red #FF0000, GND black #000000, button inputs blue, servo PWM orange, I2C SDA green/SCL yellow, DFPlayer serial purple, speaker grey, motor inputs dark orange, Start LED cyan; wires of the same role share a color. **Strip wires (DIN/VDD/VSS) keep the user's reported physical jumper colors** (tests + README pin them).
-- Diagram wire colours now follow the user's physical bench jumpers (synced 2026-11-25), not the 2026-11-23 standard scheme above; blue strip data moved D4 -> D13, green/blue strip rail holes moved to tn/bp 15 and 13.
+- Diagram wire colours now follow the user's physical bench jumpers (synced 2026-11-25), not the 2026-11-23 standard scheme above; strip data now matches the firmware (red D2, green D12, blue D4, yellow D3; synced 2026-11-30), green/blue strip rail holes moved to tn/bp 15 and 13.
 - Diagram endpoints are pinned by tests (`test_diagram_breadboard_nets.py`, `test_diagram_led_button_layout.py`); recolor only, don't rewire.
 - Changing the diagram's wire count means updating README (line ~33 counts).
 

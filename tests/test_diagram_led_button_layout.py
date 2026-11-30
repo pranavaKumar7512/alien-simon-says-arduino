@@ -256,9 +256,9 @@ class DiagramLedButtonLayoutTest(unittest.TestCase):
             strip_connections,
             {
                 ("uno:2", "neopixel-red:DIN", "#FFFF00"),
-                ("uno:3", "neopixel-green:DIN", "#FFFF00"),
-                ("uno:13", "neopixel-blue:DIN", "#FFFF00"),
-                ("uno:12", "neopixel-yellow:DIN", "#FFFF00"),
+                ("uno:12", "neopixel-green:DIN", "#FFFF00"),
+                ("uno:4", "neopixel-blue:DIN", "#FFFF00"),
+                ("uno:3", "neopixel-yellow:DIN", "#FFFF00"),
                 ("neopixel-red:VSS", "bb1:tn.14", "#FFFFFF"),
                 ("neopixel-red:VDD", "bb1:bp.14", "#FF0000"),
                 ("neopixel-green:VSS", "bb1:tn.15", "#808080"),

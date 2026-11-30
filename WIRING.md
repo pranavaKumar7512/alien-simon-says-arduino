@@ -79,9 +79,9 @@ Counts from `diagram.json`: **19 parts**, **71 connection entries** = 51 colored
 | 51 | `barrel-jack-breakout:5V` | `bb1:bp.3` | Red (#FF0000) | External +5 V: barrel breakout 5V to external +5 V rail bp.3 |
 | 52 | `barrel-jack-breakout:5V` | `bb1:tp.2` | Red (#FF0000) | Logic +5 V feed: barrel breakout 5V to logic +5 V rail tp.2 (single-supply design) |
 | 53 | `uno:2` | `neopixel-red:DIN` | Yellow (#FFFF00) | LED data: Uno D2 to red strip DIN |
-| 54 | `uno:3` | `neopixel-green:DIN` | Yellow (#FFFF00) | LED data: Uno D3 to green strip DIN |
-| 55 | `uno:13` | `neopixel-blue:DIN` | Yellow (#FFFF00) | LED data: Uno D13 to blue strip DIN |
-| 56 | `uno:12` | `neopixel-yellow:DIN` | Yellow (#FFFF00) | LED data: Uno D12 to yellow strip DIN |
+| 54 | `uno:12` | `neopixel-green:DIN` | Yellow (#FFFF00) | LED data: Uno D12 to green strip DIN |
+| 55 | `uno:4` | `neopixel-blue:DIN` | Yellow (#FFFF00) | LED data: Uno D4 to blue strip DIN |
+| 56 | `uno:3` | `neopixel-yellow:DIN` | Yellow (#FFFF00) | LED data: Uno D3 to yellow strip DIN |
 | 57 | `neopixel-red:VSS` | `bb1:tn.14` | White (#FFFFFF) | Strip GND (VSS): red strip VSS to external GND rail tn.14 |
 | 58 | `neopixel-green:VSS` | `bb1:tn.15` | Grey (#808080) | Strip GND (VSS): green strip VSS to external GND rail tn.15 |
 | 59 | `neopixel-blue:VSS` | `bb1:tn.13` | Brown (#A52A2A) | Strip GND (VSS): blue strip VSS to external GND rail tn.13 |
@@ -151,9 +151,9 @@ Place the button component legs (#1-#18). Wire the Uno pins: buttons (#21-#23, #
 - **#42** `uno:A4` -> `lcd:SDA`: LCD SDA (I2C): Uno A4 to Grove LCD SDA
 - **#43** `uno:A5` -> `lcd:SCL`: LCD SCL (I2C): Uno A5 to Grove LCD SCL
 - **#53** `uno:2` -> `neopixel-red:DIN`: LED data: Uno D2 to red strip DIN
-- **#54** `uno:3` -> `neopixel-green:DIN`: LED data: Uno D3 to green strip DIN
-- **#55** `uno:13` -> `neopixel-blue:DIN`: LED data: Uno D13 to blue strip DIN
-- **#56** `uno:12` -> `neopixel-yellow:DIN`: LED data: Uno D12 to yellow strip DIN
+- **#54** `uno:12` -> `neopixel-green:DIN`: LED data: Uno D12 to green strip DIN
+- **#55** `uno:4` -> `neopixel-blue:DIN`: LED data: Uno D4 to blue strip DIN
+- **#56** `uno:3` -> `neopixel-yellow:DIN`: LED data: Uno D3 to yellow strip DIN
 - **#66** `uno:5` -> `motor-driver-mdd3a:M1A`: Motor control: Uno D5 to MDD3A M1A (PWM forward)
 - **#67** `uno:A2` -> `motor-driver-mdd3a:M1B`: Motor control: Uno A2 to MDD3A M1B (held LOW)
 
@@ -179,7 +179,7 @@ LCD SDA/SCL are in B (#42, #43). Power: GND from `bn.22` (#44), VCC from `tp.22`
 
 ### E) LED strips (power and return; data is in B)
 
-Each strip: VSS to `tn` (#57-#60), VDD to `bp` (#61-#64). Data pins (D2/D3/D13/D12) are wires #53-#56 in B. DOUT and VDD.2/VSS.2 are not used.
+Each strip: VSS to `tn` (#57-#60), VDD to `bp` (#61-#64). Data pins (D2/D12/D4/D3) are wires #53-#56 in B. DOUT and VDD.2/VSS.2 are not used.
 
 - **#57** `neopixel-red:VSS` -> `bb1:tn.14`: Strip GND (VSS): red strip VSS to external GND rail tn.14
 - **#58** `neopixel-green:VSS` -> `bb1:tn.15`: Strip GND (VSS): green strip VSS to external GND rail tn.15
@@ -408,7 +408,7 @@ Nothing here is energization approval. Work through every item with the supply O
 10. [ ] Backfeed and sequencing: confirm no signal line (strip DIN, servo PWM, D5/A2) can back-feed an unpowered load or the Uno. Confirm a safe power-off signal state and the power-up/power-down order.
 11. [ ] Servo (FS5106B): identify the real model and rated supply/current. Check horn/linkage clearance and safe travel. Physical settings are 90 deg extend, 0 deg retract, 1 s timing. Do not widen them without a separate mechanism assessment.
 12. [ ] Buttons: check each four-leg button's contact pairs with a meter (pairs connect only when pressed). Check that Start is a normally-open two-terminal switch.
-13. [ ] Yellow D12-to-yellow-DIN jumper: continuity is user-reported but not tested. Meter it.
+13. [ ] Yellow-strip D3-to-DIN jumper: continuity is user-reported but not tested. Meter it.
 14. [ ] LCD: use the Seeed Grove 16x2 LCD (JHD1804M1). Follow the Grove connector orientation. Do not swap SDA (A4) and SCL (A5). I2C address 0x3E.
 15. [ ] DFPlayer (MP3-TF-16P): verify the module's supply and output ratings before powering. Speaker goes ONLY across SPK1 and SPK2, never to an Uno pin or GND. Start at volume 3. Verify microSD/card compatibility.
 16. [ ] No approved power-up sequence exists yet. Complete README 'Physical validation plan' step 1 (unpowered inspection) before any energization.

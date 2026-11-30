@@ -15,9 +15,9 @@ from collections import defaultdict, deque
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STRIPS = {
     "neopixel-red": ("uno:2", "bb1:bp.14", "bb1:tn.14"),
-    "neopixel-green": ("uno:3", "bb1:bp.15", "bb1:tn.15"),
-    "neopixel-blue": ("uno:13", "bb1:bp.13", "bb1:tn.13"),
-    "neopixel-yellow": ("uno:12", "bb1:bp.16", "bb1:tn.16"),
+    "neopixel-green": ("uno:12", "bb1:bp.15", "bb1:tn.15"),
+    "neopixel-blue": ("uno:4", "bb1:bp.13", "bb1:tn.13"),
+    "neopixel-yellow": ("uno:3", "bb1:bp.16", "bb1:tn.16"),
 }
 BUTTONS = {
     "button-red": ("6", 6, 4, "black"),
@@ -145,9 +145,9 @@ class DiagramBreadboardNetsTest(unittest.TestCase):
 
         expected_colors = {
             ("uno:2", "neopixel-red:DIN"): "#FFFF00",
-            ("uno:3", "neopixel-green:DIN"): "#FFFF00",
-            ("uno:13", "neopixel-blue:DIN"): "#FFFF00",
-            ("uno:12", "neopixel-yellow:DIN"): "#FFFF00",
+            ("uno:12", "neopixel-green:DIN"): "#FFFF00",
+            ("uno:4", "neopixel-blue:DIN"): "#FFFF00",
+            ("uno:3", "neopixel-yellow:DIN"): "#FFFF00",
             ("neopixel-red:VDD", "bb1:bp.14"): "#FF0000",
             ("neopixel-red:VSS", "bb1:tn.14"): "#FFFFFF",
             ("neopixel-green:VDD", "bb1:bp.15"): "#FFA500",
