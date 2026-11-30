@@ -1,6 +1,9 @@
 # alien-simon-says
 
-NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules, graphify second-brain) and `README.md` (authoritative wiring, power gates, full command list) before substantial work. Not a git repo.
+NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules, graphify second-brain) and `README.md` (authoritative wiring, power gates, full command list) before substantial work. Git repo (branch `main`).
+
+## Environment
+- Always work inside Orca. The workspace migrated from Herdr to Orca; Herdr is no longer used. Use the `orca` CLI (`%LOCALAPPDATA%\Programs\orca\resources\bin\orca.cmd`) for agent/terminal orchestration, not `herdr`.
 
 ## Hardware / firmware summary
 - Four 6-pixel WS2812B strips in firmware on red D2, green D12, blue D4, yellow D3 (yellow colour {255,140,0}) (Adafruit NeoPixel 1.15.5).
@@ -28,7 +31,8 @@ NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules
 - Wokwi scenarios: `python3 scripts/run-wokwi-tests.py --scenario all` (needs `WOKWI_CLI_TOKEN`).
 
 ## Conventions
-- After changing supported code, refresh the graph per `../AGENTS.md` (`GRAPHIFY_OUT=../second-brain/graphify-out graphify update .`). Never create another `graphify-out`.
+- Second brain: `../second-brain/index.md` (notes: sketch map, bench state, decisions). Update a note when a change makes it wrong.
+- Git hooks refresh the graph after commit/merge; for uncommitted changes run `bash scripts/refresh-second-brain.sh`. Never create another `graphify-out`. Don't run `graphify hook install` (these hooks are custom).
 - Diagram wire colors (user-chosen standard scheme, 2026-11-23): +5V red #FF0000, GND black #000000, button inputs blue, servo PWM orange, I2C SDA green/SCL yellow, DFPlayer serial purple, speaker grey, motor inputs dark orange, Start LED cyan; wires of the same role share a color. **Strip wires (DIN/VDD/VSS) keep the user's reported physical jumper colors** (tests + README pin them).
 - Diagram wire colours now follow the user's physical bench jumpers (synced 2026-11-25), not the 2026-11-23 standard scheme above; strip data now matches the firmware (red D2, green D12, blue D4, yellow D3; synced 2026-11-30), green/blue strip rail holes moved to tn/bp 15 and 13.
 - Diagram endpoints are pinned by tests (`test_diagram_breadboard_nets.py`, `test_diagram_led_button_layout.py`); recolor only, don't rewire.

@@ -1,2 +1,3 @@
 /SHA256SUMS -text
 /scripts/build-arduino.sh text eol=lf
+/scripts/refresh-second-brain.sh text eol=lf

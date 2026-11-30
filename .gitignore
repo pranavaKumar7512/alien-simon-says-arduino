@@ -8,3 +8,7 @@ __pycache__/
 .wokwi-sequence-state.json*
 
 .pytest_cache/
+
+# secrets
+.env
+.env.*

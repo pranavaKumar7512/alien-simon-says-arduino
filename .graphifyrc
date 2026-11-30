@@ -1,0 +1,2 @@
+# Parse Arduino sketches as C++ (see ../second-brain/index.md)
+language.ino=cpp
