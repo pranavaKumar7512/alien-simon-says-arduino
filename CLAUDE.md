@@ -1,6 +1,6 @@
 # alien-simon-says
 
-NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules, graphify second-brain) and `README.md` (authoritative wiring, power gates, full command list) before substantial work. Git repo (branch `main`).
+NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules, graphify second-brain), `README.md` (front page, power gates) and `docs/REFERENCE.md` (authoritative wiring, full command list) before substantial work. Git repo (branch `main`).
 
 ## Environment
 - Always work inside Orca. The workspace migrated from Herdr to Orca; Herdr is no longer used. Use the `orca` CLI (`%LOCALAPPDATA%\Programs\orca\resources\bin\orca.cmd`) for agent/terminal orchestration, not `herdr`.
@@ -19,7 +19,7 @@ NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules
 - Other headers: `game_sequence.h`, `button_mapping.h`, `servo_celebration_config.h`, `audio_track_config.h`, `motor_*`, `player_led_feedback.h`.
 - `diagram.json` (Wokwi) mirrors `../alien-simon-says-build/diagram.json`; keep both in sync.
 - `tests/` Python + C host tests; `scripts/build-arduino.sh`, `scripts/run-wokwi-tests.py`; `sdcard/card-mp3/` tracks 1-7 (`sdcard/mp3/` older); `SHA256SUMS`; `wokwi.toml`.
-- Siblings `lcd-only-test/`, `led-button-test/`, `red-strip-button-test/` are standalone; pick the right dir before editing. `../alien-simon-says-irl/` and `../alien-simon-says-sound-test/` are different projects.
+- `bench-tests/` (`lcd-only-test/`, `led-button-test/`, `red-strip-button-test/`) are standalone sketches; pick the right dir before editing. `docs/` holds REFERENCE.md and WIRING.md. Stripboard build plan: separate repo `../alien-simon-says-ki-cad`. `../alien-simon-says-irl/` and `../alien-simon-says-sound-test/` are different projects.
 
 ## Commands (run from this dir)
 - Tests: `python -m pytest tests -q` (62 tests expected passing)
@@ -27,7 +27,7 @@ NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules
 - Build: `bash scripts/build-arduino.sh`
 - Lint diagram: `wokwi-cli lint --warnings-as-errors .`
 - Chip: `wokwi-cli chip compile --output chips/<name>.chip.wasm chips/<name>.chip.c`
-- C host tests: see README `gcc -std=c99 ... tests/test_*.c` list (output into `build/`).
+- C host tests: see docs/REFERENCE.md `gcc -std=c99 ... tests/test_*.c` list (output into `build/`).
 - Wokwi scenarios: `python3 scripts/run-wokwi-tests.py --scenario all` (needs `WOKWI_CLI_TOKEN`).
 
 ## Conventions
@@ -36,7 +36,7 @@ NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules
 - Diagram wire colors (user-chosen standard scheme, 2026-11-23): +5V red #FF0000, GND black #000000, button inputs blue, servo PWM orange, I2C SDA green/SCL yellow, DFPlayer serial purple, speaker grey, motor inputs dark orange, Start LED cyan; wires of the same role share a color. **Strip wires (DIN/VDD/VSS) keep the user's reported physical jumper colors** (tests + README pin them).
 - Diagram wire colours now follow the user's physical bench jumpers (synced 2026-11-25), not the 2026-11-23 standard scheme above; strip data now matches the firmware (red D2, green D12, blue D4, yellow D3; synced 2026-11-30), green/blue strip rail holes moved to tn/bp 15 and 13.
 - Diagram endpoints are pinned by tests (`test_diagram_breadboard_nets.py`, `test_diagram_led_button_layout.py`); recolor only, don't rewire.
-- Changing the diagram's wire count means updating README (line ~33 counts).
+- Changing the diagram's wire count means updating the counts in docs/REFERENCE.md ("Project contents") and docs/WIRING.md.
 
 ## Security / safety
 - Secrets only in `.env` (git-ignored); never echo `WOKWI_CLI_TOKEN` or read `.env` aloud.

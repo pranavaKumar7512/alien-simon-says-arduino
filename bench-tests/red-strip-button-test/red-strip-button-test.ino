@@ -61,7 +61,7 @@ static void initializeLcd() {
   Wire.begin();
   Wire.setWireTimeout(25000UL, true);
 
-  // Staged initialization used by lcd-only-test for the Grove JHD1804.
+  // Staged initialization used by bench-tests/lcd-only-test for the Grove JHD1804.
   delay(50);
   sendLcdCommand(0x28);  // 4-bit, two-line, 5x8 font.
   delay(5);

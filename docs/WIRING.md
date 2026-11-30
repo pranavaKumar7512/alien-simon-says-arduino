@@ -6,7 +6,7 @@
 >
 > **Before any power:** verify the supply rating, polarity and combined current (Uno + LCD + DFPlayer + servo + motor + 4 strips) against the README physical-power gates. See section 5. This guide grants NO power-up approval.
 
-Counts from `diagram.json`: **19 parts**, **71 connection entries** = 51 colored wires + 20 `$bb` component-lead placements. The README's '17 parts / 63 entries / 43 wires' is stale.
+Counts from `diagram.json`: **20 parts**, **73 connection entries**. The tables below were written for an earlier revision and list 71; check the Start light entries against `diagram.json`.
 
 ## 0. Reading hole names and rails
 
@@ -406,20 +406,19 @@ Nothing here is energization approval. Work through every item with the supply O
 8. [ ] LED strips: verify each strip's model, pad labels (VDD/VSS/DIN) and orientation. Verify data-level compatibility with the Uno 5 V signal; add a series resistor or level shifter if the strip datasheet requires it. Leave DOUT and the second VDD/VSS pads unconnected.
 9. [ ] Common ground only at the intended points (Uno GND.1 to `bn`, GND.2 to `tn`). Confirm no positive-rail crossover: `bp` must never touch `tp`, and external +5 V must never reach Uno 5V or the barrel jack.
 10. [ ] Backfeed and sequencing: confirm no signal line (strip DIN, servo PWM, D5/A2) can back-feed an unpowered load or the Uno. Confirm a safe power-off signal state and the power-up/power-down order.
-11. [ ] Servo (FS5106B): identify the real model and rated supply/current. Check horn/linkage clearance and safe travel. Physical settings are 90 deg extend, 0 deg retract, 1 s timing. Do not widen them without a separate mechanism assessment.
+11. [ ] Servo (FS5106B): identify the real model and rated supply/current. Check horn/linkage clearance and safe travel. Firmware rests at 90 deg and moves to 0 deg on a loss over 2.5 s (see `game_settings.h`). Do not widen the travel without a separate mechanism assessment.
 12. [ ] Buttons: check each four-leg button's contact pairs with a meter (pairs connect only when pressed). Check that Start is a normally-open two-terminal switch.
 13. [ ] Yellow-strip D3-to-DIN jumper: continuity is user-reported but not tested. Meter it.
 14. [ ] LCD: use the Seeed Grove 16x2 LCD (JHD1804M1). Follow the Grove connector orientation. Do not swap SDA (A4) and SCL (A5). I2C address 0x3E.
-15. [ ] DFPlayer (MP3-TF-16P): verify the module's supply and output ratings before powering. Speaker goes ONLY across SPK1 and SPK2, never to an Uno pin or GND. Start at volume 3. Verify microSD/card compatibility.
+15. [ ] DFPlayer (MP3-TF-16P): verify the module's supply and output ratings before powering. Speaker goes ONLY across SPK1 and SPK2, never to an Uno pin or GND. The firmware volume is 30 (maximum): lower `SETTING_AUDIO_VOLUME` for first tests. Verify microSD/card compatibility.
 16. [ ] No approved power-up sequence exists yet. Complete README 'Physical validation plan' step 1 (unpowered inspection) before any energization.
 
-## Branch `led-start-button`: illuminated 4-terminal Start button
+## Start button (3 wires)
 
-| Button terminal | Wire | Uno pin |
-|---|---|---|
-| Switch lug 1 | Blue | `A1` (INPUT_PULLUP) |
-| Switch lug 2 (opposite outer lug) | add 4th wire | `GND` |
-| LED `+` | Red | `A3` (`START_LED_PIN`) direct, no resistor; the ring's ground is the button's common switch wire |
-| LED `-` | Black | `GND` |
+| Button wire | Uno pin |
+|---|---|
+| Switch | `A1` (`INPUT_PULLUP`) |
+| Common (shared by switch and light) | `GND` |
+| Light + | `A3` (`START_LED_PIN`), direct, no resistor |
 
-Diagram: modeled as a separate `led-start` LED (`uno:A3` -> anode (direct); cathode -> `bb1:28b.h`, the button's common/GND column); The real button has 3 wires (2 switch + 1 light; the light shares the common switch wire), so the `led-start:C` LED cathode is drawn as a breadboard-hole lead (no wire shown); nothing is wired on the bench. Firmware blinks the LED every 500 ms in IDLE/GAME_OVER, off during play.
+The light is dark when idle and lit for 500 ms after each Start press. In `diagram.json` it is modelled as a separate `led-start` LED whose cathode sits in the button's common column.
