@@ -56,3 +56,5 @@ NeoPixel Simon-says game on an Arduino Uno R3. Read `../AGENTS.md` (shared rules
 - Picking a Codex account by guess chose a Free one: read `workspaceLabel` in `orca account list --json` first.
 - `worker-stop` on a worker in a terminal I created (`terminal create`) returns stop_unknown and leaves it running: close it with `orca terminal close --terminal <h>`.
 - Codex workers in a terminal I created could not send worker_done ("Unknown command: orchestration send"); Orca then escalates "stopped without reporting". Read worker-read, verify the diff, and close the terminal yourself.
+- User rule 2026-12-03 (latest, overrides the mixed Claude/Codex lines above): use only Codex workers unless the user specifies otherwise; best Codex model per task, Plus account.
+- Codex workers can leave the brief unsent in the prompt (start_unknown): press `orca terminal send --terminal <h> --enter`.
